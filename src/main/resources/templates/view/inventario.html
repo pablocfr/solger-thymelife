@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/view/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div layout:fragment="busqueda" class="d-flex justify-content-center align-items-center" style="height: 100vh;">
+    <div class="input-group" style="max-width: 500px; width: 100%;">
+        <input type="text" id="busquedaInventario" class="form-control bg-light border-0 small" placeholder="Buscar en la tabla..." aria-label="Search" aria-describedby="botonBuscar" />
+        <div class="input-group-append">
+            <button class="btn" id="botonBuscar" style="background-color: #ec882b; color: white;" type="button">
+                <i class="fas fa-search fa-sm"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div layout:fragment="content">
+    <div>
+        <div class="d-sm-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+            <div class="d-flex align-items-center">
+                <i class="fas fa-boxes fa-lg text-secondary me-3" style="min-width: 32px;"></i>
+                <div>
+                    <h5 class="mb-0 text-dark fw-bold">Inventario</h5>
+                    <small class="text-muted">Gestión de productos y niveles de stock</small>
+                </div>
+            </div>
+            <!--<div>
+                <h1 class="h3 mb-1 text-gray-800">Inventario</h1>
+                <h4 class="h6 text-secondary">Gestionar productos y niveles de Stock</h4>
+            </div>-->
+            <div class="mt-3 mt-md-0">
+                <a href="#" class="btn" style="background-color: #ec882b; color: white;">
+                    <i class="fas fa-plus"></i> Agregar producto
+                </a>
+            </div>
+        </div>
+        <!-- DataTable con estilo mejorado -->
+        <div class="card shadow mb-4 text-secondary">
+            <div class="card-header py-3" style="background-color: #0937a8; color: white;">
+                <h6 class="m-0 font-weight-bold">Listado de Empleados</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive text-secondary">
+                    <table class="table table-bordered table-striped table-hover table-sm" id="dataTable" width="100%" cellspacing="0">
+                        <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Cargo</th>
+                            <th>Oficina</th>
+                            <th>Edad</th>
+                            <th>Fecha de Ingreso</th>
+                            <th>Salario</th>
+                            <th>Estado</th> <!-- Nueva columna -->
+                        </tr>
+                        </thead>
+                        <tfoot>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Cargo</th>
+                            <th>Oficina</th>
+                            <th>Edad</th>
+                            <th>Fecha de Ingreso</th>
+                            <th>Salario</th>
+                            <th>Estado</th>
+                        </tr>
+                        </tfoot>
+                        <tbody class="text-secondary">
+                        <tr><td>Juan Pérez</td><td>Contador</td><td>Lima</td><td>35</td><td>2018/02/12</td><td>S/ 3,500</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Completado</span></td></tr>
+                        <tr><td>María Gómez</td><td>Analista de Datos</td><td>Callao</td><td>29</td><td>2020/06/20</td><td>S/ 4,200</td><td><span class="badge bg-warning text-dark rounded-pill px-2 py-1 fw-semibold">Pendiente</span></td></tr>
+                        <tr><td>Carlos Ruiz</td><td>Desarrollador Java</td><td>Lima</td><td>31</td><td>2017/10/01</td><td>S/ 5,800</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Completado</span></td></tr>
+                        <tr><td>Sandra Salazar</td><td>Diseñadora UX</td><td>Trujillo</td><td>27</td><td>2019/03/15</td><td>S/ 3,900</td><td><span class="badge bg-danger text-white rounded-pill px-2 py-1 fw-semibold">Cancelado</span></td></tr>
+                        <tr><td>Pedro Mendoza</td><td>Jefe de Proyecto</td><td>Lima</td><td>42</td><td>2015/09/11</td><td>S/ 7,500</td><td><span class="badge bg-primary text-white rounded-pill px-2 py-1 fw-semibold">En Proceso</span></td></tr>
+                        <tr><td>Lucía Huamán</td><td>Secretaria</td><td>Piura</td><td>24</td><td>2022/01/05</td><td>S/ 2,200</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Completado</span></td></tr>
+                        <tr><td>Óscar Torres</td><td>Soporte Técnico</td><td>Lima</td><td>30</td><td>2021/04/17</td><td>S/ 2,800</td><td><span class="badge bg-warning text-dark rounded-pill px-2 py-1 fw-semibold">Pendiente</span></td></tr>
+                        <tr><td>Julia Ayala</td><td>Recursos Humanos</td><td>Arequipa</td><td>38</td><td>2016/08/25</td><td>S/ 4,500</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Completado</span></td></tr>
+                        <tr><td>Hugo Díaz</td><td>Gerente Comercial</td><td>Callao</td><td>45</td><td>2013/12/09</td><td>S/ 9,200</td><td><span class="badge bg-danger text-white rounded-pill px-2 py-1 fw-semibold">Cancelado</span></td></tr>
+                        <tr><td>Carmen Rojas</td><td>Marketing Digital</td><td>Lima</td><td>28</td><td>2020/07/30</td><td>S/ 3,700</td><td><span class="badge bg-primary text-white rounded-pill px-2 py-1 fw-semibold">En Proceso</span></td></tr>
+                        <tr><td>Ricardo Aliaga</td><td>Frontend</td><td>Trujillo</td><td>26</td><td>2021/02/01</td><td>S/ 4,000</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Completado</span></td></tr>
+                        <tr><td>Andrea Flores</td><td>Consultora SAP</td><td>Arequipa</td><td>34</td><td>2014/05/19</td><td>S/ 6,700</td><td><span class="badge bg-warning text-dark rounded-pill px-2 py-1 fw-semibold">Pendiente</span></td></tr>
+                        <tr><td>José Cárdenas</td><td>Analista QA</td><td>Lima</td><td>32</td><td>2019/11/10</td><td>S/ 3,900</td><td><span class="badge bg-primary text-white rounded-pill px-2 py-1 fw-semibold">En Proceso</span></td></tr>
+                        <tr><td>Angela Paz</td><td>Diseñadora Gráfica</td><td>Callao</td><td>25</td><td>2022/05/16</td><td>S/ 3,000</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Completado</span></td></tr>
+                        <tr><td>Martín Vega</td><td>Logística</td><td>Chiclayo</td><td>36</td><td>2018/03/27</td><td>S/ 4,200</td><td><span class="badge bg-danger text-white rounded-pill px-2 py-1 fw-semibold">Cancelado</span></td></tr>
+                        <tr><td>Verónica Díaz</td><td>Asistente RRHH</td><td>Piura</td><td>29</td><td>2020/09/14</td><td>S/ 3,100</td><td><span class="badge bg-primary text-white rounded-pill px-2 py-1 fw-semibold">En Proceso</span></td></tr>
+                        <tr><td>Diego Mena</td><td>Contador Jr</td><td>Lima</td><td>23</td><td>2023/01/10</td><td>S/ 2,900</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Completado</span></td></tr>
+                        <tr><td>Leydi Castro</td><td>Analista BI</td><td>Callao</td><td>33</td><td>2017/07/06</td><td>S/ 5,400</td><td><span class="badge bg-warning text-dark rounded-pill px-2 py-1 fw-semibold">Pendiente</span></td></tr>
+                        <tr><td>Joel Navarro</td><td>Redes</td><td>Arequipa</td><td>39</td><td>2015/10/21</td><td>S/ 6,000</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Completado</span></td></tr>
+                        <tr><td>Fiorella Sánchez</td><td>Ventas</td><td>Lima</td><td>28</td><td>2019/04/03</td><td>S/ 3,800</td><td><span class="badge bg-warning text-dark rounded-pill px-2 py-1 fw-semibold">Pendiente</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
