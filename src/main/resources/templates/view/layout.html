@@ -9,25 +9,32 @@
     <meta name="author" content=""/>
     <title>Solger - Panel</title>
     <!-- INICIO: Fuentes y estilos personalizados -->
-    <link th:href="@{/vendor/fontawesome-free/css/all.min.css}" rel="stylesheet" type="text/css"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
-    <!-- Bootstrap 5.3 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 
-    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet"/>
+    <!-- Font Awesome (íconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+
+    <!-- DataTables con Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+
+    <!-- Fuentes de Google (opcional) -->
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
+
+    <!-- Estilos personalizados y de plantilla -->
     <link rel="stylesheet" th:href="@{/css/sb-admin-2.min.css}" />
     <link rel="stylesheet" th:href="@{/css/style.css}" />
+
     <!-- FIN: Fuentes y estilos personalizados -->
-    <!-- Bootstrap y DataTables CSS -->
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
-    <!-- FIN: Metadatos y enlaces a fuentes y estilos -->
+
 </head>
 <body id="page-top">
 <!-- INICIO: Contenedor principal de la página -->
 <div id="wrapper">
     <!-- INICIO: Sidebar de navegación -->
-    <ul class="navbar-nav sidebar sidebar-dark accordion" id="accordionSidebar" style="background: linear-gradient(to bottom, #ec882b 0%, #f07f1a 20%, #d96a10 40%, #c4660e 100%)">
+    <ul class="navbar-nav sidebar sidebar-dark accordion" id="accordionSidebar" style="background: linear-gradient(to bottom, #3665ff, #1436ff)">
         <!-- INICIO: Marca/Logo del sidebar -->
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="/view/dashboard.html">
             <img th:src="@{/img/SOLGER_LOGO.png}" alt="Logo Solger" style="width: 80px" />
@@ -58,7 +65,15 @@
         <!-- INICIO: Negocio / Servicios -->
         <div class="sidebar-heading text text-white">Negocio</div>
         <li class="nav-item my-0">
-            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseServicios" aria-expanded="true" aria-controls="collapseServicios"><i class="fas fa-briefcase"></i><span>Servicios</span></a>
+            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseServicios" aria-expanded="true" aria-controls="collapseServicios">
+                <div class="d-flex flex-row justify-content-between align-items-center w-100">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-briefcase"></i>
+                        <span>Servicios </span>
+                    </div>
+                    <i class="bi bi-chevron-down toggle-icon"></i> <!-- Flechita Bootstrap Icons -->
+                </div>
+            </a>
             <div id="collapseServicios" class="collapse" aria-labelledby="headingServicios" data-parent="#accordionSidebar">
                 <div class="bg-white py-2 collapse-inner rounded">
                     <a class="collapse-item" th:href="@{/servicio/registrar}">Registrar Servicio</a>
@@ -71,7 +86,15 @@
 
         <!-- INICIO: Finanzas -->
         <li class="nav-item my-0">
-            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseFinanzas" aria-expanded="true" aria-controls="collapseFinanzas"><i class="fa fa-dollar-sign"></i><span>Finanzas</span></a>
+            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseFinanzas" aria-expanded="true" aria-controls="collapseFinanzas">
+                <div class="d-flex flex-row justify-content-between align-items-center w-100">
+                    <div class="d-flex align-items-center">
+                        <i class="fa fa-dollar-sign me-2"></i>
+                        <span>Finanzas</span>
+                    </div>
+                    <i class="bi bi-chevron-down toggle-icon"></i> <!-- Flechita opcional -->
+                </div>
+            </a>
             <div id="collapseFinanzas" class="collapse" aria-labelledby="headingFinanzas" data-parent="#accordionSidebar">
                 <div class="bg-white py-2 collapse-inner rounded">
                     <a class="collapse-item" th:href="@{/pago/inicio}">Pagos</a>
@@ -98,7 +121,15 @@
             <a class="nav-link" th:href="@{/reportes/inicio}"><i class="fas fa-boxes"></i><span>Reportes</span></a>
         </li>
         <li class="nav-item">
-            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseAdmin" aria-expanded="true" aria-controls="collapseAdmin"><i class="fas fa-user-tie"></i><span>Administración</span></a>
+            <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseAdmin" aria-expanded="true" aria-controls="collapseAdmin">
+                <div class="d-flex flex-row justify-content-between align-items-center w-100">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Administración</span>
+                    </div>
+                    <i class="bi bi-chevron-down toggle-icon"></i>
+                </div>
+            </a>
             <div id="collapseAdmin" class="collapse" aria-labelledby="headingAdmin" data-parent="#accordionSidebar">
                 <div class="bg-white py-2 collapse-inner rounded">
                     <a class="collapse-item" th:href="@{/empleados/inicio}">Empleados</a>
@@ -288,58 +319,35 @@
 <!-- FIN: Modal de cierre de sesión -->
 
 <!-- INICIO: Scripts de la plantilla y plugins -->
-<script th:src="@{/vendor/jquery/jquery.min.js}"></script>
-<script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+
+<!-- jQuery (usado por DataTables y plugins antiguos) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap 5.3.3 JS Bundle (incluye Popper necesario para dropdowns, collapse, etc.) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+<!-- jQuery Easing (necesario para sb-admin-2) -->
 <script th:src="@{/vendor/jquery-easing/jquery.easing.min.js}"></script>
+
+<!-- SB Admin 2 (scripts del template) -->
 <script th:src="@{/js/sb-admin-2.min.js}"></script>
-<script th:src="@{/vendor/chart.js/Chart.min.js}"></script>
-<script th:src="@{/js/demo/chart-area-demo.js}"></script>
-<script th:src="@{/js/demo/chart-pie-demo.js}"></script>
 
-<!-- Bootstrap 5.3 JS (con Popper) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-Wus5I5DdGEXzOlvYk7V3pjO4DKA+tuTmcp6Dr5+ZK3ZzN12/+ZEBQqEv1YfLxjQ/" crossorigin="anonymous"></script>
-<!-- jQuery, Bootstrap y DataTables JS -->
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- DataTables -->
 <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
-<!-- Script -->
-<script>
-    $(document).ready(function () {
-        // Inicializar la tabla
-        const table = $('#dataTable').DataTable({
-            dom: 'lrtip', // Oculta el buscador por defecto
-            pageLength: 10,
-            language: {
-                decimal: "",
-                emptyTable: "No hay datos disponibles en la tabla",
-                info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
-                infoEmpty: "Mostrando 0 a 0 de 0 registros",
-                infoFiltered: "(filtrado de _MAX_ registros totales)",
-                lengthMenu: "Mostrar _MENU_ registros",
-                loadingRecords: "Cargando...",
-                processing: "Procesando...",
-                search: "Buscar:",
-                zeroRecords: "No se encontraron resultados",
-                paginate: {
-                    first: "Primero",
-                    last: "Último",
-                    next: "Siguiente",
-                    previous: "Anterior"
-                },
-                aria: {
-                    sortAscending: ": activar para ordenar ascendente",
-                    sortDescending: ": activar para ordenar descendente"
-                }
-            }
-        });
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
 
-        // Conectar input externo al buscador
-        $('#busquedaInventario').on('keyup', function () {
-            table.search(this.value).draw();
-        });
-    });
-</script>
+<!-- Traducción DataTables al español -->
+<script th:src="@{/js/datatable-espanol.js}"></script>
+
+<!-- Chart.js (solo si usas gráficos) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Validaciones Bootstrap personalizadas -->
+<script th:src="@{/js/validacion.js}"></script>
+
+<!-- Stepper servicio-registrar -->
+
+<script th:src="@{/js/stepper-registro.js}"></script>
 
 <!-- FIN: Scripts de la plantilla y plugins -->
 </body>

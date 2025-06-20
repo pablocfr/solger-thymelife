@@ -46,3 +46,75 @@ thead, tfoot {
     font-weight: 500;
     border-radius: 0.5rem;
 }
+
+/* RESGISTRAR SERVICIO*/
+.stepper-wrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.stepper-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #dee2e6;
+    z-index: 0;
+}
+
+.stepper-item {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    width: 100%;
+}
+
+.step-counter {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background-color: #dee2e6;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.stepper-item.active .step-counter,
+.stepper-item.completed .step-counter {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.step-name {
+    font-size: 0.9rem;
+}
+
+.fade-step {
+    display: none;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.fade-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
