@@ -1,0 +1,171 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam classFontSize 12
+
+'========= ENTIDADES =========
+class CLIENTE {
+  +ID_Cliente: int <<PK>>
+  +ID_Distrito: int <<FK>>
+  +Nombre_APellido: String
+  +Razon_Social: String
+  +Direccion: String
+  +Telefono: String
+  +Correo: String
+  +Giro_Negocio: String
+  --
+  +registrarCliente()
+  +editarCliente(id)
+  +eliminarCliente(id)
+  +obtenerClientePorId(id)
+  +listarClientes()
+  +buscarClientesPorDistrito(id_distrito)
+}
+
+class DISTRITO {
+  +ID_Distrito: int <<PK>>
+  +Nombre_Distrito: String
+  --
+  +listarDistritos()
+  +obtenerDistritoPorId(id)
+}
+
+class TIPO_SERVICIO {
+  +Id_Tipo_Servicio: int <<PK>>
+  +Nombre_Servicio: String
+  --
+  +obtenerTipoServicioPorId(id)
+  +listarTiposDeServicio()
+}
+
+class SERVICIO {
+  +ID_Servicio: int <<PK>>
+  +ID_Cliente: int <<FK>>
+  +Id_Tipo_Servicio: int <<FK>>
+  +Estado: String
+  +Fecha_Contratacion: Date
+  +Fecha_Inicio_Documento: Date
+  +Fecha_Realizacion: Date
+  +Fecha_Vencimiento: Date
+  +Monto_Cobrado: decimal
+  +Adelanto: decimal
+  +Observaciones: String
+  +Informacion_Adicional: String
+  --
+  +registrarServicio()
+  +editarServicio(id)
+  +eliminarServicio(id)
+  +obtenerServicioPorId(id)
+  +listarServicios()
+  +listarServiciosPorEstadoPendiente()
+  +listarServiciosVencidos()
+  +listarServiciosMes-Año()
+}
+
+class PROGRAMAR_SERVICIO {
+  +ID_Programacion: int <<PK>>
+  +ID_Servicio: int <<FK>>
+  +ID_Trabajador: int <<FK>>
+  +Estado_Servicio: String
+  +Observaciones: String
+  --
+  +programarServicio()
+  +actualizarProgramacion(id)
+  +cancelarProgramacion(id)
+  +obtenerProgramacionPorServicio(idServicio)
+  +listarProgramaciones()
+}
+
+class NOTIFICACION {
+  +ID_Notificacion: int <<PK>>
+  +ID_Servicio: int <<FK>>
+  +Tipo_Notificacion: String
+  +Fecha_Notificacion: Date
+  +Estado_Notificacion: String
+  +Mensaje: String
+  --
+  +generarNotificacion(idServicio)
+  +cambiarEstadoNotificacion(id, estado)
+  +listarNotificaciones()
+  +listarNotificacionesPorEstado(estado)
+}
+
+class INVENTARIO {
+  +ID_Item: int <<PK>>
+  +Nombre_Item: String
+  +Cantidad: int
+  +Categoria: String
+  +Responsable: String
+  +Ubicacion: String
+  --
+  +registrarItem()
+  +editarItem(id)
+  +eliminarItem(id)
+  +obtenerItemPorId(id)
+  +listarInventario()
+  +actualizarStock(idItem, cantidad)
+  +buscarItemPorNombre(nombre)
+}
+
+class USUARIO {
+  +ID_Trabajador: int <<PK>>
+  +Nombre: String
+  +Rol: String
+  +Correo: String
+  +Activo: boolean
+  --
+  +registrarUsuario()
+  +editarUsuario(id)
+  +eliminarUsuario(id)
+  +obtenerUsuarioPorId(id)
+  +listarUsuarios()
+  +autenticarUsuario(correo, contraseña)
+  +cambiarEstadoUsuario(id, activo)
+  +listarUsuariosPorRol(rol)
+}
+
+class PAGO {
+  +ID_Pago: int <<PK>>
+  +ID_Programacion: int <<FK>>
+  +Monto: decimal
+  +Monto_Adicional: decimal
+  +Fecha_Ingreso: Date
+  +Metodo_Pago: String
+  +Observaciones: String
+  --
+  +registrarPago(idServicio, monto, metodo)
+  +editarPago(id)
+  +eliminarPago(id)
+  +obtenerPagoPorServicio(idServicio)
+  +listarPagos()
+  +calcularTotalPagadoPorCliente(idCliente)
+}
+
+class REPORTE {
+  +ID_Reporte: int <<PK>>
+  +Año: int
+  +Mes: int
+  +Monto_Total: decimal
+  +Servicios_Atendidos: int
+  +Fecha_Generado: Date
+  --
+  +generarReporteMensual(año, mes)
+  +listarReporteAnual(año)
+  +obtenerTotalesPorAño(año)
+  +actualizarReporteSiExiste(...)
+  +verDetallePorMes(año, mes)
+}
+
+'========= RELACIONES =========
+CLIENTE --> DISTRITO : pertenece
+CLIENTE --> SERVICIO : contrata
+SERVICIO --> TIPO_SERVICIO : es de tipo
+SERVICIO --> PROGRAMAR_SERVICIO : se programa
+SERVICIO --> NOTIFICACION : genera
+PROGRAMAR_SERVICIO --> USUARIO : asignado a
+PROGRAMAR_SERVICIO --> PAGO : origina
+NOTIFICACION --> SERVICIO : pertenece a
+USUARIO --> INVENTARIO : gestiona
+TIPO_SERVICIO --> SERVICIO : clasifica
+PAGO --> PROGRAMAR_SERVICIO : proviene de
+
+@enduml
