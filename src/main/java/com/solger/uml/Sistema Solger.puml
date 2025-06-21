@@ -8,6 +8,7 @@ class CLIENTE {
   +ID_Distrito: int <<FK>>
   +Nombre_APellido: String
   +Razon_Social: String
+  +Ruc: String
   +Direccion: String
   +Telefono: String
   +Correo: String
@@ -94,8 +95,6 @@ class INVENTARIO {
   +Nombre_Item: String
   +Cantidad: int
   +Categoria: String
-  +Responsable: String
-  +Ubicacion: String
   --
   +registrarItem()
   +editarItem(id)

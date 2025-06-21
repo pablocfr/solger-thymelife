@@ -17,6 +17,7 @@ CREATE TABLE cliente (
                          id_distrito INT,
                          nombre_apellido VARCHAR(150),
                          razon_social VARCHAR(150),
+                        ruc VARCHAR(12),
                          direccion VARCHAR(200),
                          telefono VARCHAR(50),
                          correo VARCHAR(100),
@@ -102,7 +103,7 @@ CREATE TABLE pago (
 -- 10. reporte
 CREATE TABLE reporte (
                          id_reporte INT PRIMARY KEY AUTO_INCREMENT,
-                         año INT,
+                         anio INT,
                          mes INT,
                          monto_total DECIMAL(10,2),
                          servicios_atendidos INT,
