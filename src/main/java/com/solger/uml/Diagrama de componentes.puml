@@ -1,0 +1,127 @@
+@startuml
+
+' === Paquetes ===
+
+' Controladores
+package "com.solger.controller" {
+    class ClienteController <<Controller>>
+    class DashboardController <<Controller>>
+    class InventarioController <<Controller>>
+    class PagoController <<Controller>>
+    class ReporteController <<Controller>>
+    class ServicioController <<Controller>>
+    class UsuarioController <<Controller>>
+}
+
+' Entidades
+package "com.solger.entity" {
+    class Cliente <<Entity>>
+    class Distrito <<Entity>>
+    class Inventario <<Entity>>
+    class Notificacion <<Entity>>
+    class Pago <<Entity>>
+    class ProgramarServicio <<Entity>>
+    class Reporte <<Entity>>
+    class Servicio <<Entity>>
+    class TipoServicio <<Entity>>
+    class Usuario <<Entity>>
+}
+
+' Repositorios
+package "com.solger.repository" {
+    interface ClienteRepository
+    interface DistritoRepository
+    interface InventarioRepository
+    interface NotificacionRepository
+    interface PagoRepository
+    interface ProgramarServicioRepository
+    interface ReporteRepository
+    interface ServicioRepository
+    interface TipoServicioRepository
+    interface UsuarioRepository
+}
+
+' Interfaces de servicios
+package "com.solger.service" {
+    interface ClienteService
+    interface DistritoService
+    interface InventarioService
+    interface NotificacionService
+    interface PagoService
+    interface ProgramarServicioService
+    interface ReporteService
+    interface ServicioService
+    interface TipoServicioService
+    interface UsuarioService
+}
+
+' Implementaciones de servicios
+package "com.solger.service.impl" {
+    class ClienteServiceImpl
+    class DistritoServiceImpl
+    class InventarioServiceImpl
+    class NotificacionServiceImpl
+    class PagoServiceImpl
+    class ProgramarServicioServiceImpl
+    class ReporteServiceImpl
+    class ServicioServiceImpl
+    class TipoServicioServiceImpl
+    class UsuarioServiceImpl
+}
+
+' === Relaciones: Controladores → Servicios ===
+
+SolgerApplication --> DashboardController : Inicia aplicación
+
+ClienteController --> ClienteService : usa lógica de negocio
+ClienteController --> DistritoService : usa lógica de negocio
+DashboardController --> NotificacionService : usa lógica de negocio
+DashboardController --> ReporteService : usa lógica de negocio
+InventarioController --> InventarioService : usa lógica de negocio
+PagoController --> PagoService : usa lógica de negocio
+ServicioController --> ServicioService : usa lógica de negocio
+ServicioController --> ProgramarServicioService : usa lógica de negocio
+ServicioController --> TipoServicioService : usa lógica de negocio
+ReporteController --> ReporteService : usa lógica de negocio
+UsuarioController --> UsuarioService : usa lógica de negocio
+
+' === Relaciones: Servicios → Implementaciones ===
+
+ClienteService <|.. ClienteServiceImpl : implementa interfaz
+DistritoService <|.. DistritoServiceImpl : implementa interfaz
+InventarioService <|.. InventarioServiceImpl : implementa interfaz
+NotificacionService <|.. NotificacionServiceImpl : implementa interfaz
+PagoService <|.. PagoServiceImpl : implementa interfaz
+ProgramarServicioService <|.. ProgramarServicioServiceImpl : implementa interfaz
+ReporteService <|.. ReporteServiceImpl : implementa interfaz
+ServicioService <|.. ServicioServiceImpl : implementa interfaz
+TipoServicioService <|.. TipoServicioServiceImpl : implementa interfaz
+UsuarioService <|.. UsuarioServiceImpl : implementa interfaz
+
+' === Relaciones: Implementaciones → Repositorios ===
+
+ClienteServiceImpl --> ClienteRepository : accede a datos
+DistritoServiceImpl --> DistritoRepository : accede a datos
+InventarioServiceImpl --> InventarioRepository : accede a datos
+NotificacionServiceImpl --> NotificacionRepository : accede a datos
+PagoServiceImpl --> PagoRepository : accede a datos
+ProgramarServicioServiceImpl --> ProgramarServicioRepository : accede a datos
+ReporteServiceImpl --> ReporteRepository : accede a datos
+ServicioServiceImpl --> ServicioRepository : accede a datos
+TipoServicioServiceImpl --> TipoServicioRepository : accede a datos
+UsuarioServiceImpl --> UsuarioRepository : accede a datos
+
+' === Relaciones: Repositorios → Entidades ===
+
+ClienteRepository --> Cliente : opera entidad
+DistritoRepository --> Distrito : opera entidad
+InventarioRepository --> Inventario : opera entidad
+NotificacionRepository --> Notificacion : opera entidad
+PagoRepository --> Pago : opera entidad
+ProgramarServicioRepository --> ProgramarServicio : opera entidad
+ReporteRepository --> Reporte : opera entidad
+ServicioRepository --> Servicio : opera entidad
+TipoServicioRepository --> TipoServicio : opera entidad
+UsuarioRepository --> Usuario : opera entidad
+
+@enduml

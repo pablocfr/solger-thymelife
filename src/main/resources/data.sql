@@ -85,7 +85,7 @@ CREATE TABLE inventario (
                             id_item INT PRIMARY KEY AUTO_INCREMENT,
                             nombre_item VARCHAR(150),
                             cantidad INT,
-                            categoria VARCHAR(100),
+                            categoria VARCHAR(100)
 );
 
 -- 9. pago
