@@ -76,7 +76,7 @@
             </a>
             <div id="collapseServicios" class="collapse" aria-labelledby="headingServicios" data-parent="#accordionSidebar">
                 <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" th:href="@{/servicio/registrar}">Registrar Servicio</a>
+                    <a class="collapse-item" th:href="@{/servicio/cliente}">Registrar Servicio</a>
                     <a class="collapse-item" th:href="@{/servicio/historial}">Historial de Servicios</a>
                     <a class="collapse-item" th:href="@{/servicio/programar}">Programar Servicio</a>
                 </div>
@@ -348,6 +348,52 @@
 <!-- Stepper servicio-registrar -->
 
 <script th:src="@{/js/stepper-registro.js}"></script>
+
+<!-- Mostrar modal si hay flag desde el backend -->
+<script th:if="${abrirModalEditarCliente}">
+    window.addEventListener('load', () => {
+        const modalElement = document.getElementById('clienteModal');
+        if (modalElement) {
+            const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+            modal.show();
+        } else {
+            console.error("No se encontró el modal con ID 'clienteModal'");
+        }
+    });
+</script>
+
+<!-- Validación Bootstrap -->
+<script>
+    (() => {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+</script>
+
+<script>
+    (() => {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation2');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+</script>
 
 <!-- FIN: Scripts de la plantilla y plugins -->
 </body>

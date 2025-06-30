@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{/view/layout}">
 <head>
     <meta charset="UTF-8">
     <title>..::CLIENTES::..</title>
 </head>
 <body>
+
 <div layout:fragment="busqueda">
     <div class="d-flex align-items-center">
         <i class="fas fa-users fa-lg text-success me-3" style="min-width: 32px;"></i>
@@ -14,81 +15,219 @@
             <small class="text-muted">Visualiza, filtra y gestiona tus clientes registrados</small>
         </div>
     </div>
-
 </div>
 
-    <div layout:fragment="content">
-        <div>
-            <div class="d-sm-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
-                <div class="input-group" style="max-width: 350px; width: 100%;">
-                    <input type="text" id="busquedaInventario" class="form-control bg-light border-0 small" placeholder="Buscar en la clientes..." aria-label="Search" aria-describedby="botonBuscar" />
-                    <div class="input-group-append">
-                        <button class="btn" id="botonBuscar" style="background-color: #3665ff; color: white;" type="button">
-                            <i class="fas fa-search fa-sm"></i>
-                        </button>
+<div layout:fragment="content">
+    <div>
+        <div class="d-sm-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+            <!-- Barra de búsqueda -->
+            <div class="input-group" style="max-width: 350px; width: 100%;">
+                <input type="text" id="busquedaInventario" class="form-control" placeholder="Buscar en los clientes..." />
+                <div class="input-group-append">
+                    <button class="btn" style="background-color: #3665ff; color: white; border-radius: 0 5px 5px 0" type="button">
+                        <i class="fas fa-search fa-sm"></i>
+                    </button>
+                </div>
+                <!-- Filtro por distrito (debajo de la búsqueda) -->
+                <form action="/cliente/inicio" method="get" class="my-3 text-secondary" style="max-width: 350px;">
+                    <div class="input-group">
+                        <select name="distrito" class="form-control">
+                            <option value="">-- Selecciona un distrito --</option>
+                            <th:block th:each="d : ${distritos}">
+                                <option th:value="${d.id}" th:text="${d.nombre}"></option>
+                            </th:block>
+                        </select>
+                        <div class="input-group-append">
+                            <button type="submit" class="btn" style="background-color: #3665ff; color: white;">
+                                <i class="fas fa-filter"></i> Filtrar
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <div class="mt-3 mt-md-0">
-                    <a href="#" class="btn" style="background-color: #3665ff; color: white;">
-                        <i class="fas fa-plus"></i> Agregar Cliente
-                    </a>
-                </div>
+                </form>
             </div>
-            <!-- DataTable con estilo mejorado -->
-            <div class="card shadow mb-4 text-secondary">
-                <div class="card-header py-3" style="background-color: #3665ff; color: white;">
-                    <h6 class="m-0 font-weight-bold">Listado de Clientes</h6>
-                </div>
-                <div class="card-body">
-                    <div class="table-responsive text-secondary">
-                        <table class="table table-bordered table-striped table-hover table-sm" id="dataTable" width="100%" cellspacing="0">
-                            <thead>
-                            <tr>
-                                <th>Nombre</th>
-                                <th>Razón Social</th>
-                                <th>Dirección</th>
-                                <th>Teléfono</th>
-                                <th>Correo</th>
-                                <th>Giro</th>
-                            </tr>
-                            </thead>
-                            <tfoot>
-                            <tr>
-                                <th>Nombre</th>
-                                <th>Razón Social</th>
-                                <th>Dirección</th>
-                                <th>Teléfono</th>
-                                <th>Correo</th>
-                                <th>Giro</th>
-                            </tr>
-                            </tfoot>
-                            <tbody class="text-secondary">
-                            <tr><td>Juan Pérez</td><td>JP Soluciones SAC</td><td>Av. Grau 123, Lima</td><td>987654321</td><td>juanp@jp.com</td><td>Servicios Generales</td></tr>
-                            <tr><td>Lucía Gómez</td><td>Gómez y Asociados EIRL</td><td>Jr. Ayacucho 456, Trujillo</td><td>999888777</td><td>lucia@gya.com</td><td>Contabilidad</td></tr>
-                            <tr><td>Carlos Ruiz</td><td>RuizTech</td><td>Av. La Marina 321, Callao</td><td>966554433</td><td>cruiz@ruiztech.pe</td><td>Desarrollo Web</td></tr>
-                            <tr><td>Patricia Salazar</td><td>Salazar Textiles SAC</td><td>Jr. Cusco 85, Arequipa</td><td>955776644</td><td>patri@textiles.com</td><td>Comercio Textil</td></tr>
-                            <tr><td>Mario Huamán</td><td>MH Distribuciones</td><td>Av. Aviación 520, Lima</td><td>944221198</td><td>marioh@mh.com</td><td>Distribución</td></tr>
-                            <tr><td>Rosa Ayala</td><td>Ayala Eventos</td><td>Calle Bolívar 110, Cusco</td><td>933765987</td><td>rosa@ayalaeventos.pe</td><td>Organización de Eventos</td></tr>
-                            <tr><td>Oscar Mendoza</td><td>Mendoza S.A.C.</td><td>Av. Arequipa 505, Lima</td><td>988776655</td><td>omendoza@mza.com</td><td>Construcción</td></tr>
-                            <tr><td>Carmen Ríos</td><td>Ríos Asesores</td><td>Jr. Loreto 98, Piura</td><td>977889900</td><td>crios@asesoria.com</td><td>Asesoría Legal</td></tr>
-                            <tr><td>Hugo Díaz</td><td>HD Soluciones Integrales</td><td>Av. Túpac Amaru 320, Lima</td><td>922334455</td><td>hugo@hdsol.pe</td><td>Soporte Técnico</td></tr>
-                            <tr><td>Valeria Torres</td><td>Torres Digital</td><td>Jr. Lima 305, Huancayo</td><td>911223344</td><td>valeria@torres.com</td><td>Marketing Digital</td></tr>
-                            <tr><td>Luis Aliaga</td><td>Aliaga Tech</td><td>Av. Brasil 1470, Lima</td><td>944559977</td><td>luis@aliagatech.pe</td><td>Infraestructura IT</td></tr>
-                            <tr><td>Gabriela Flores</td><td>Flores Gas EIRL</td><td>Av. Colonial 211, Callao</td><td>933114477</td><td>gflores@fgas.com</td><td>Distribución de Gas</td></tr>
-                            <tr><td>Ricardo Zamora</td><td>Zamora Limpiezas SAC</td><td>Calle Bolognesi 23, Tacna</td><td>922445566</td><td>zamora@limpiezas.pe</td><td>Servicios de Limpieza</td></tr>
-                            <tr><td>Julia Herrera</td><td>Herrera y Cía</td><td>Av. Benavides 870, Lima</td><td>988112233</td><td>julia@hycia.com</td><td>Consultoría</td></tr>
-                            <tr><td>Martín Gutiérrez</td><td>Gutiérrez Servicios SAC</td><td>Jr. Cuzco 65, Cusco</td><td>999000888</td><td>martin@gutiser.pe</td><td>Mantenimiento</td></tr>
-                            <tr><td>Ana Delgado</td><td>Delgado Moda</td><td>Calle Piura 23, Arequipa</td><td>933998877</td><td>ana@delgadamoda.com</td><td>Moda y Confecciones</td></tr>
-                            <tr><td>José Ramírez</td><td>Ramírez Ferretería</td><td>Av. Argentina 670, Lima</td><td>911445566</td><td>jramirez@ferre.pe</td><td>Ferretería</td></tr>
-                            <tr><td>Lucero Chávez</td><td>Chávez Edificaciones</td><td>Av. Canadá 345, Lima</td><td>966778899</td><td>lucero@edifica.com</td><td>Ingeniería Civil</td></tr>
-                            <tr><td>Iván Navarro</td><td>Navarro Suministros</td><td>Jr. Huánuco 123, Iquitos</td><td>933224466</td><td>ivan@suministros.pe</td><td>Importación</td></tr>
-                            <tr><td>Estefanía Cárdenas</td><td>Cardenas Beauty</td><td>Calle Libertad 410, Trujillo</td><td>955001122</td><td>estefania@beauty.pe</td><td>Cosmética</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
+
+            <!-- Botón para agregar cliente -->
+            <div class="mt-3 mt-md-0">
+                <button type="button" class="btn" style="background-color: #3665ff; color: white;" data-bs-toggle="modal" data-bs-target="#clienteModal">
+                    <i class="fas fa-plus"></i> Agregar Cliente
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- Tabla de clientes -->
+        <div class="card shadow mb-4 text-secondary">
+            <div class="card-header py-3" style="background-color: #3665ff; color: white;">
+                <h6 class="m-0 font-weight-bold">Listado de Clientes</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive text-secondary">
+                    <table class="table table-bordered table-striped table-hover table-sm" id="dataTable">
+                        <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Razón Social</th>
+                            <th>Dirección</th>
+                            <th>Distrito</th>
+                            <th>Teléfono</th>
+                            <th>Giro</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody class="text-secondary">
+                        <tr th:each="lista : ${clientes}">
+                            <td th:text="${lista.nombreApellido}">Nombre</td>
+                            <td th:text="${lista.razonSocial}">Razón</td>
+                            <td th:text="${lista.direccion}">Dirección</td>
+                            <td th:text="${lista.distrito.nombre}">Distrito</td>
+                            <td th:text="${lista.telefono}">Teléfono</td>
+                            <td th:text="${lista.giroNegocio}">Giro</td>
+                            <td>
+                                <a th:href="@{/cliente/ver/{id}(id=${lista.idCliente})}" class="text-info me-2" title="Ver Detalle">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+
+                                <a th:href="@{/cliente/editar/{id}(id=${lista.idCliente})}" class="text-warning me-2" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a th:href="@{/cliente/eliminar/{id}(id=${lista.idCliente})}" class="text-danger" onclick="return confirm('¿Seguro que deseas eliminar este cliente?')">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </div>
+    <!-- Modal REGISTRAR Y EDITAR -->
+    <div class="modal fade" id="clienteModal" tabindex="-1" aria-labelledby="clienteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow rounded-4">
+                <form th:action="@{/cliente/registrar}" th:object="${cliente}" method="post">
+                    <input type="hidden" th:field="*{idCliente}" />
+
+                    <!-- Encabezado del modal -->
+                    <div class="modal-header bg-primary text-white rounded-top-4">
+                        <h5 class="modal-title fw-bold" id="clienteModalLabel">
+                            <i class="fas fa-user-plus me-2"></i> Registrar / Editar Cliente
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+
+                    <!-- Cuerpo del modal -->
+                    <div class="modal-body row g-3 px-4 py-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">👤 Nombre y Apellido</label>
+                            <input type="text" class="form-control rounded-3" th:field="*{nombreApellido}" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">🏢 Razón Social</label>
+                            <input type="text" class="form-control rounded-3" th:field="*{razonSocial}" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">🔢 RUC</label>
+                            <input type="text" class="form-control rounded-3" th:field="*{ruc}" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">📍 Dirección</label>
+                            <input type="text" class="form-control rounded-3" th:field="*{direccion}" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">📞 Teléfono</label>
+                            <input type="text" class="form-control rounded-3" th:field="*{telefono}" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">📧 Correo</label>
+                            <input type="email" class="form-control rounded-3" th:field="*{correo}" />
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold">💼 Giro de Negocio</label>
+                            <input type="text" class="form-control rounded-3" th:field="*{giroNegocio}" />
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold">🌎 Distrito</label>
+                            <select class="form-select rounded-3" th:field="*{distrito.id}" required>
+                                <option value="">-- Seleccionar Distrito --</option>
+                                <option th:each="d : ${distritos}" th:value="${d.id}" th:text="${d.nombre}"></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Footer del modal -->
+                    <div class="modal-footer bg-light rounded-bottom-4 px-4 py-3">
+                        <a th:href="@{/cliente/inicio}" class="btn btn-outline-secondary rounded-3">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-success rounded-3">
+                            <i class="fas fa-save"></i> Guardar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- modal detalle por implementar -->
+<div class="modal fade" id="detalleClienteModal" tabindex="-1" aria-labelledby="detalleClienteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4">
+
+            <!-- Encabezado -->
+            <div class="modal-header bg-primary text-white rounded-top-4">
+                <h5 class="modal-title fw-bold" id="detalleClienteModalLabel">
+                    <i class="fas fa-user me-2"></i> Detalle del Cliente
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <!-- Cuerpo -->
+            <div class="modal-body row g-3 px-4 py-3" th:object="${cliente}">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">👤 Nombre y Apellido</label>
+                    <p class="form-control-plaintext" th:text="*{nombreApellido}">-</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">🏢 Razón Social</label>
+                    <p class="form-control-plaintext" th:text="*{razonSocial}">-</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">🔢 RUC</label>
+                    <p class="form-control-plaintext" th:text="*{ruc}">-</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">📍 Dirección</label>
+                    <p class="form-control-plaintext" th:text="*{direccion}">-</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">📞 Teléfono</label>
+                    <p class="form-control-plaintext" th:text="*{telefono}">-</p>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">📧 Correo</label>
+                    <p class="form-control-plaintext" th:text="*{correo}">-</p>
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label fw-semibold">💼 Giro de Negocio</label>
+                    <p class="form-control-plaintext" th:text="*{giroNegocio}">-</p>
+                </div>
+                <div class="col-md-12">
+                    <label class="form-label fw-semibold">🌎 Distrito</label>
+                    <p class="form-control-plaintext" th:text="*{distrito.nombre}">-</p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer bg-light rounded-bottom-4 px-4 py-3">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times"></i> Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
 </body>
 </html>

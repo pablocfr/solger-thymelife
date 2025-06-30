@@ -7,5 +7,6 @@ import java.util.List;
 public interface TipoServicioService {
 
     List<TipoServicioEntity> listarTipoServicios();
+    TipoServicioEntity obtenerTipoServicioPorId(Integer id);
 
 }

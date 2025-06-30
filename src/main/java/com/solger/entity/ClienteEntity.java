@@ -7,7 +7,6 @@ import lombok.Data;
 @Entity
 @Table(name = "cliente")
 public class ClienteEntity {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_cliente")
@@ -17,24 +16,27 @@ public class ClienteEntity {
     @JoinColumn(name = "id_distrito")
     private DistritoEntity distrito;
 
-    @Column(name = "nombre_apellido")
-    private String nombre;
+    @Column(name = "nombre_apellido", length = 150)
+    private String nombreApellido;
 
-    @Column(name = "razon_social")
+    @Column(name = "razon_social", length = 150)
     private String razonSocial;
 
-    @Column(name = "ruc")
+    @Column(length = 12)
     private String ruc;
 
-    @Column(name = "direccion")
+    @Column(length = 200)
     private String direccion;
 
-    @Column(name = "telefono")
+    @Column(length = 50)
     private String telefono;
 
-    @Column(name = "correo")
+    @Column(length = 100)
     private String correo;
 
-    @Column(name = "giro_negocio")
+    @Column(name = "giro_negocio", length = 100)
     private String giroNegocio;
+
+    @Column(name = "estado")
+    private boolean estado = true;
 }

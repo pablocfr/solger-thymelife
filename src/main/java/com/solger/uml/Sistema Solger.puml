@@ -1,12 +1,11 @@
 @startuml
-skinparam classAttributeIconSize 0
-skinparam classFontSize 12
 
-'========= ENTIDADES =========
+' ================= ENTIDADES =================
+
 class CLIENTE {
   +ID_Cliente: int <<PK>>
   +ID_Distrito: int <<FK>>
-  +Nombre_APellido: String
+  +Nombre_Apellido: String
   +Razon_Social: String
   +Ruc: String
   +Direccion: String
@@ -31,40 +30,54 @@ class DISTRITO {
 }
 
 class TIPO_SERVICIO {
-  +Id_Tipo_Servicio: int <<PK>>
+  +ID_Tipo_Servicio: int <<PK>>
   +Nombre_Servicio: String
   --
   +obtenerTipoServicioPorId(id)
   +listarTiposDeServicio()
 }
 
-class SERVICIO {
-  +ID_Servicio: int <<PK>>
+class ORDEN_SERVICIO {
+  +ID_Orden_Servicio: int <<PK>>
   +ID_Cliente: int <<FK>>
-  +Id_Tipo_Servicio: int <<FK>>
-  +Estado: String
-  +Fecha_Contratacion: Date
-  +Fecha_Inicio_Documento: Date
-  +Fecha_Realizacion: Date
-  +Fecha_Vencimiento: Date
-  +Monto_Cobrado: decimal
+  +Direccion_Servicio: String
   +Adelanto: decimal
-  +Observaciones: String
+  +Total_Cobrado: decimal
+  +Fecha_Contratacion: Date
   +Informacion_Adicional: String
   --
-  +registrarServicio()
-  +editarServicio(id)
-  +eliminarServicio(id)
-  +obtenerServicioPorId(id)
-  +listarServicios()
-  +listarServiciosPorEstadoPendiente()
-  +listarServiciosVencidos()
-  +listarServiciosMes-Año()
+  +registrarOrden()
+  +editarOrden(id)
+  +eliminarOrden(id)
+  +obtenerOrdenPorId(id)
+  +listarOrdenes()
+}
+
+class DETALLE_SERVICIO {
+  +ID_Detalle_Servicio: int <<PK>>
+  +ID_Orden_Servicio: int <<FK>>
+  +ID_Tipo_Servicio: int <<FK>>
+  +Estado_Servicio: String
+  +Pago: decimal
+  +Fecha_Realizacion: Date
+  +Fecha_Inicio_Documento: Date
+  +Fecha_Vencimiento: Date
+  +Descripcion: String
+  +Informacion_Adicional: String
+  --
+  +registrarDetalle()
+  +editarDetalle(id)
+  +eliminarDetalle(id)
+  +obtenerDetallePorId(id)
+  +listarDetalles()
+  +listarPendientes()
+  +listarVencidos()
+  +listarPorMesAnio()
 }
 
 class PROGRAMAR_SERVICIO {
   +ID_Programacion: int <<PK>>
-  +ID_Servicio: int <<FK>>
+  +ID_Detalle_Servicio: int <<FK>>
   +ID_Trabajador: int <<FK>>
   +Estado_Servicio: String
   +Observaciones: String
@@ -72,22 +85,22 @@ class PROGRAMAR_SERVICIO {
   +programarServicio()
   +actualizarProgramacion(id)
   +cancelarProgramacion(id)
-  +obtenerProgramacionPorServicio(idServicio)
+  +obtenerProgramacionPorDetalle(idDetalle)
   +listarProgramaciones()
 }
 
 class NOTIFICACION {
   +ID_Notificacion: int <<PK>>
-  +ID_Servicio: int <<FK>>
+  +ID_Detalle_Servicio: int <<FK>>
   +Tipo_Notificacion: String
   +Fecha_Notificacion: Date
   +Estado_Notificacion: String
   +Mensaje: String
   --
-  +generarNotificacion(idServicio)
+  +generarNotificacion(idOrden)
   +cambiarEstadoNotificacion(id, estado)
   +listarNotificaciones()
-  +listarNotificacionesPorEstado(estado)
+  +listarPorEstado(estado)
 }
 
 class INVENTARIO {
@@ -119,7 +132,7 @@ class USUARIO {
   +listarUsuarios()
   +autenticarUsuario(correo, contraseña)
   +cambiarEstadoUsuario(id, activo)
-  +listarUsuariosPorRol(rol)
+  +listarPorRol(rol)
 }
 
 class PAGO {
@@ -131,12 +144,12 @@ class PAGO {
   +Metodo_Pago: String
   +Observaciones: String
   --
-  +registrarPago(idServicio, monto, metodo)
+  +registrarPago(idProgramacion, monto, metodo)
   +editarPago(id)
   +eliminarPago(id)
-  +obtenerPagoPorServicio(idServicio)
+  +obtenerPagoPorDetalle(idDetalle)
   +listarPagos()
-  +calcularTotalPagadoPorCliente(idCliente)
+  +calcularTotalPorCliente(idCliente)
 }
 
 class REPORTE {
@@ -154,17 +167,17 @@ class REPORTE {
   +verDetallePorMes(año, mes)
 }
 
-'========= RELACIONES =========
+' ================= RELACIONES =================
+
 CLIENTE --> DISTRITO : pertenece
-CLIENTE --> SERVICIO : contrata
-SERVICIO --> TIPO_SERVICIO : es de tipo
-SERVICIO --> PROGRAMAR_SERVICIO : se programa
-SERVICIO --> NOTIFICACION : genera
+CLIENTE --> ORDEN_SERVICIO : contrata
+ORDEN_SERVICIO --> DETALLE_SERVICIO : contiene
+DETALLE_SERVICIO --> TIPO_SERVICIO : es de tipo
+DETALLE_SERVICIO --> PROGRAMAR_SERVICIO : se programa
+DETALLE_SERVICIO --> NOTIFICACION : genera
 PROGRAMAR_SERVICIO --> USUARIO : asignado a
 PROGRAMAR_SERVICIO --> PAGO : origina
-NOTIFICACION --> SERVICIO : pertenece a
-USUARIO --> INVENTARIO : gestiona
-TIPO_SERVICIO --> SERVICIO : clasifica
 PAGO --> PROGRAMAR_SERVICIO : proviene de
 
 @enduml
+

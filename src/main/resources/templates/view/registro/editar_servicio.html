@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/view/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div layout:fragment="busqueda" class="container-fluid py-3">
+
+</div>
+<div layout:fragment="content">
+    <div class="container py-4">
+        <div class="border rounded p-4 bg-white">
+            <h5 class="mb-3"><i class="fa fa-edit me-2"></i>Editar Servicio</h5>
+
+            <form th:action="@{/servicio/editar/{id}(id=${servicio.idDetalleServicio})}" method="post">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label">Tipo de Servicio</label>
+                        <select class="form-select" name="tipoServicioId">
+                            <option th:each="tipo : ${tiposServicios}"
+                                    th:value="${tipo.idTipoServicio}"
+                                    th:text="${tipo.nombre}"
+                                    th:selected="${tipo.idTipoServicio == servicio.tipoServicio.idTipoServicio}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Estado</label>
+                        <select class="form-select" name="estado">
+                            <option th:selected="${servicio.estadoServicio == 'Pendiente'}">Pendiente</option>
+                            <option th:selected="${servicio.estadoServicio == 'Pagado'}">Pagado</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Pago (S/)</label>
+                        <input type="number" step="0.01" class="form-control" name="pago" th:value="${servicio.pago}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Descripción</label>
+                        <input type="text" class="form-control" name="descripcion" th:value="${servicio.descripcion}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Fecha Realización</label>
+                        <input type="date" class="form-control" name="fechaRealizacion"
+                               th:value="${#dates.format(servicio.fechaRealizacion, 'yyyy-MM-dd')}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Inicio Documento</label>
+                        <input type="date" class="form-control" name="fechaInicioDocumento"
+                               th:value="${#dates.format(servicio.fechaInicioDocumento, 'yyyy-MM-dd')}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Vencimiento</label>
+                        <input type="date" class="form-control" name="fechaVencimiento"
+                               th:value="${#dates.format(servicio.fechaVencimiento, 'yyyy-MM-dd')}">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Info. Adicional</label>
+                        <input type="text" class="form-control" name="informacionAdicional"
+                               th:value="${servicio.informacionAdicional}">
+                    </div>
+
+                    <div class="col-12 mt-3">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa fa-save me-1"></i> Guardar Cambios
+                        </button>
+                        <a th:href="@{/servicio/historial}" class="btn btn-secondary ms-2">Cancelar</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

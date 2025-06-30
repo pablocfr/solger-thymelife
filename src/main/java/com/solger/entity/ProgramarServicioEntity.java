@@ -3,6 +3,8 @@ package com.solger.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDate;
+
 @Data
 @Entity
 @Table(name = "programar_servicio")
@@ -15,7 +17,10 @@ public class ProgramarServicioEntity {
 
     @ManyToOne
     @JoinColumn(name = "id_servicio")
-    private ServicioEntity servicio;
+    private DetalleServicioEntity detalleServicio;
+
+    @Column(name = "fecha_programacion")
+    private LocalDate fecha;
 
     @ManyToOne
     @JoinColumn(name = "id_trabajador")

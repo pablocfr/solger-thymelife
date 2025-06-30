@@ -1,4 +1,7 @@
 package com.solger.repository;
 
-public interface TipoServicioRepository {
+import com.solger.entity.TipoServicioEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TipoServicioRepository extends JpaRepository<TipoServicioEntity, Integer> {
 }

@@ -1,4 +1,7 @@
 package com.solger.repository;
 
-public interface ReporteRepository {
+import com.solger.entity.ReporteEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ReporteRepository extends JpaRepository<ReporteEntity, Integer> {
 }
