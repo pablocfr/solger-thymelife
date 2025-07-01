@@ -21,6 +21,26 @@ public class DetalleServicioImpl implements DetalleServicioService {
     }
 
     @Override
+    public void actualizarDetalleServicio(DetalleServicioEntity detalle) {
+        DetalleServicioEntity existeDetalle = repository.findById(detalle.getIdDetalleServicio()).orElseThrow();
+
+        if(existeDetalle != null) {
+            existeDetalle.setTipoServicio(detalle.getTipoServicio());
+            existeDetalle.setEstadoServicio(detalle.getEstadoServicio());
+            existeDetalle.setPago(detalle.getPago());
+            existeDetalle.setFechaRealizacion(detalle.getFechaRealizacion());
+            existeDetalle.setFechaInicioDocumento(detalle.getFechaInicioDocumento());
+            existeDetalle.setFechaVencimiento(detalle.getFechaVencimiento());
+            existeDetalle.setDescripcion(detalle.getDescripcion());
+            existeDetalle.setInformacionAdicional(detalle.getInformacionAdicional());
+            repository.save(existeDetalle);
+        } else {
+            throw new RuntimeException("No se encontro el detalle a actualizar");
+        }
+
+    }
+
+    @Override
     public List<DetalleServicioEntity> listarDetallesServicio() {
         return repository.findAll();
     }

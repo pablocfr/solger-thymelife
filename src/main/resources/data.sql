@@ -232,6 +232,7 @@ CREATE TABLE pago (
                       monto_adicional DECIMAL(10,2),
                       fecha_ingreso DATE,
                       metodo_pago VARCHAR(50),
+                      estado_pago VARCHAR(15) DEFAULT 'Pendiente',
                       observaciones TEXT,
                       FOREIGN KEY (id_programacion) REFERENCES programar_servicio(id_programacion)
 );

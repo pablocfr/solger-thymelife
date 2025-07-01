@@ -16,7 +16,7 @@ public class PagoEntity {
     private Integer idPago;
 
     @ManyToOne
-    @JoinColumn(name = "id_programar_servicio")
+    @JoinColumn(name = "id_programacion")
     private ProgramarServicioEntity programarServicio;
 
     @Column(name = "monto")
@@ -30,6 +30,9 @@ public class PagoEntity {
 
     @Column(name = "metodo_pago")
     private String metodoPago;
+
+    @Column(name = "estado_pago")
+    private String estado;
 
     @Column(name = "observaciones")
     private String observaciones;

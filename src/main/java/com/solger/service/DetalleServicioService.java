@@ -10,6 +10,7 @@ public interface DetalleServicioService {
     // Registra un nuevo detalle de servicio
     void registrarDetalleServicio(DetalleServicioEntity detalle);
 
+    void actualizarDetalleServicio(DetalleServicioEntity detalle);
     // Lista todos los detalles de servicio
     List<DetalleServicioEntity> listarDetallesServicio();
 
