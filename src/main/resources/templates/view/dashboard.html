@@ -16,8 +16,7 @@
 </div>
 
     <div layout:fragment="content">
-        <div>
-
+        <div >
             <!-- INICIO: Tarjetas de resumen -->
             <div class="row">
                 <!-- Tarjeta 1: Ingresos del Mes -->
@@ -97,7 +96,85 @@
             <!-- FIN: Tarjetas de resumen -->
 
             <!-- INICIO: Gráfico de Ingresos -->
-        </div>
+
+            <!-- INICIO: Panel de Alertas y Filtros -->
+            <div class="row">
+                <!-- 🚨 Alertas Críticas -->
+                <div class="col-md-8">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3 d-flex align-items-center">
+                            <h6 class="m-0 font-weight-bold text-danger me-2">Alertas Críticas</h6>
+                            <i class="fas fa-exclamation-triangle text-danger"></i>
+                        </div>
+                        <div class="card-body">
+                            <!-- Contenido fijo para mostrar alertas de prueba -->
+                            <div class="alert alert-warning d-flex align-items-center mb-3" role="alert">
+                                <i class="fas fa-bell me-2"></i>
+                                <div>
+                                    <strong>Contrato vencido</strong><br>
+                                    <small>El contrato de la sede Lima ha vencido.</small>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-warning d-flex align-items-center mb-3" role="alert">
+                                <i class="fas fa-bell me-2"></i>
+                                <div>
+                                    <strong>Pago atrasado</strong><br>
+                                    <small>El cliente Juan Pérez tiene un pago pendiente.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🧭 Filtros Rápidos -->
+                <div class="col-md-4">
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary">Filtros Rápidos</h6>
+                        </div>
+                        <div class="card-body">
+                            <!-- Combo de Período -->
+                            <div class="mb-3">
+                                <label for="periodo" class="form-label">Periodo</label>
+                                <select id="periodo" name="periodo" class="form-select">
+                                    <option value="semana">Semana actual</option>
+                                    <option value="mes">Mes actual</option>
+                                    <option value="personalizado">Personalizado</option>
+                                </select>
+                            </div>
+
+                            <!-- Rango de Fechas -->
+                            <div class="mb-3 d-flex justify-content-between">
+                                <div class="me-2">
+                                    <label for="fechaInicio" class="form-label">Desde</label>
+                                    <input type="date" id="fechaInicio" name="fechaInicio" class="form-control">
+                                </div>
+                                <div>
+                                    <label for="fechaFin" class="form-label">Hasta</label>
+                                    <input type="date" id="fechaFin" name="fechaFin" class="form-control">
+                                </div>
+                            </div>
+
+                            <!-- Combo de Tipo de Alerta -->
+                            <div class="mb-3">
+                                <label for="tipoAlerta" class="form-label">Tipo de Alerta</label>
+                                <select id="tipoAlerta" name="tipoAlerta" class="form-select">
+                                    <option value="todas">Todas</option>
+                                    <option value="vencidas">Vencidas</option>
+                                    <option value="sin-iniciar">Sin Iniciar</option>
+                                    <option value="pago">Pago Atrasado</option>
+                                </select>
+                            </div>
+
+                            <!-- Botón de Aplicar Filtro -->
+                            <button class="btn btn-primary w-100" onclick="aplicarFiltro()">Aplicar Filtro</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- FIN: Panel de Alertas y Filtros -->
+
     </div>
 </body>
 </html>

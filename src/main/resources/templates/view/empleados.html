@@ -4,24 +4,124 @@
 <head>
     <meta charset="UTF-8">
     <title>..::EMPLEADOS::..</title>
+    <!-- Bootstrap y FontAwesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        .table-active {
+            background-color: #d0e2ff !important;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-<div layout:fragment="busqueda">
-    <div class="d-flex align-items-center">
-        <i class="fas fa-user-tie fa-lg text-dark me-3" style="min-width: 32px;"></i>
-        <div>
-            <h5 class="mb-0 text-dark fw-bold">Gestión de Empleados</h5>
-            <small class="text-muted">Administración del personal y roles</small>
-        </div>
-    </div>
-</div>
 
-    <div layout:fragment="content">
-        <div>
-            <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                <h1 class="h2 mb-0 text-gray-800">Empleados</h1>
+    <div layout:fragment="busqueda">
+        <div class="d-flex align-items-center">
+            <i class="fas fa-user-tie fa-lg text-secondary me-3" style="min-width: 32px;"></i>
+            <div>
+                <h5 class="mb-0 text-dark fw-bold">Gestión de Empleados</h5>
+                <small class="text-muted">Administración del personal y roles</small>
             </div>
         </div>
     </div>
+
+    <div layout:fragment="content">
+        <div class="container">
+            <!-- FORMULARIO SIEMPRE VISIBLE -->
+            <form id="formUsuario" class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label for="usuarioID" class="form-label">ID</label>
+                    <input type="number" id="usuarioID" class="form-control" disabled placeholder="Auto-generado">
+                </div>
+                <div class="col-md-3">
+                    <label for="usuarioNombre" class="form-label">Nombre</label>
+                    <input type="text" id="usuarioNombre" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="usuarioRol" class="form-label">Rol</label>
+                    <input type="text" id="usuarioRol" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="usuarioCorreo" class="form-label">Correo</label>
+                    <input type="email" id="usuarioCorreo" class="form-control" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="usuarioActivo" class="form-label">Estado</label>
+                    <select id="usuarioActivo" class="form-select" required>
+                        <option value="" disabled selected>Seleccione...</option>
+                        <option value="true">Activo</option>
+                        <option value="false">Inactivo</option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                    <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    <button type="button" class="btn btn-danger" id="btnEliminar" disabled>Eliminar</button>
+                </div>
+            </form>
+
+            <div class="d-flex justify-content-end mb-4">
+                <div class="input-group" style="max-width: 350px; width: 100%;">
+                    <input type="text" id="busquedaEmpleado" class="form-control bg-light border-0 small" placeholder="Buscar en la tabla..." aria-label="Search" aria-describedby="botonBuscar" />
+                    <div class="input-group-append">
+                        <button class="btn" id="botonBuscar" style="background-color: #3665ff; color: white;" type="button">
+                            <i class="fas fa-search fa-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow mb-4 text-secondary">
+                <div class="card-header py-3" style="background-color: #3665ff; color: white;">
+                    <h6 class="m-0 font-weight-bold">Listado de Empleados</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive text-secondary">
+                        <table class="table table-bordered table-striped table-hover table-sm" id="dataTable" width="100%" cellspacing="0">
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Rol</th>
+                                <th>Correo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                            </thead>
+                            <tfoot>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Rol</th>
+                                <th>Correo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                            </tfoot>
+                            <tbody id="cuerpoTablaProductos" class="text-secondary">
+                            <tr><td>1</td><td>Marcelo Torres</td><td>Administrador</td><td>marcelo@empresa.com</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Activo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>2</td><td>Lucía Rojas</td><td>Supervisor</td><td>lucia.r@empresa.com</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Activo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>3</td><td>Alonso Cárdenas</td><td>Soporte Técnico</td><td>alonso@empresa.com</td><td><span class="badge bg-danger text-white rounded-pill px-2 py-1 fw-semibold">Inactivo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>4</td><td>Diana Mendoza</td><td>Diseñadora UX</td><td>diana.m@empresa.com</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Activo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>5</td><td>Sebastián Bravo</td><td>Contador</td><td>sebastian@empresa.com</td><td><span class="badge bg-danger text-white rounded-pill px-2 py-1 fw-semibold">Inactivo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>6</td><td>Valeria Flores</td><td>Marketing Digital</td><td>valeria@empresa.com</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Activo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>7</td><td>Pedro Ruiz</td><td>Recursos Humanos</td><td>pedro.ruiz@empresa.com</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Activo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>8</td><td>Florencia Vega</td><td>Ingeniera de Datos</td><td>flor.vega@empresa.com</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Activo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>9</td><td>Rodrigo Silva</td><td>Desarrollador Java</td><td>rodrigo@empresa.com</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Activo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>10</td><td>Natalia Paredes</td><td>Secretaria</td><td>natalia@empresa.com</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Activo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>11</td><td>Diego Chávez</td><td>Analista QA</td><td>diego.ch@empresa.com</td><td><span class="badge bg-danger text-white rounded-pill px-2 py-1 fw-semibold">Inactivo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>12</td><td>Gabriela Salas</td><td>Diseñadora Gráfica</td><td>gabriela@empresa.com</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Activo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>13</td><td>Antonio Herrera</td><td>Jefe de Proyecto</td><td>antonio@empresa.com</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Activo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>14</td><td>Camila Díaz</td><td>Tester Funcional</td><td>camila.dz@empresa.com</td><td><span class="badge bg-success text-white rounded-pill px-2 py-1 fw-semibold">Activo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            <tr><td>15</td><td>Franco Luján</td><td>Gerente Comercial</td><td>franco@empresa.com</td><td><span class="badge bg-danger text-white rounded-pill px-2 py-1 fw-semibold">Inactivo</span></td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
