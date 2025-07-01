@@ -1,7 +1,11 @@
 package com.solger.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Data;
+
+import java.time.LocalDate;
+import java.util.Date;
 
 @Data
 @Entity
@@ -14,8 +18,11 @@ public class ProgramarServicioEntity {
     private Integer idProgramarServicio;
 
     @ManyToOne
-    @JoinColumn(name = "id_servicio")
-    private ServicioEntity servicio;
+    @JoinColumn(name = "id_detalle_servicio")
+    private DetalleServicioEntity detalleServicio;
+
+    @Column(name = "fecha_programacion")
+    private Date fecha;
 
     @ManyToOne
     @JoinColumn(name = "id_trabajador")

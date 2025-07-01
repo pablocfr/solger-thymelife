@@ -10,6 +10,4 @@ public interface InventarioService {
     void eliminarItem(InventarioEntity item);
     List<InventarioEntity> listarInventario();
     InventarioEntity obtenerItemPorId(Integer id);
-    InventarioEntity actualizarStock(Integer id, Integer cantidad);
-
 }

@@ -16,8 +16,8 @@ public class NotificacionEntity {
     private Integer idNotificacion;
 
     @ManyToOne
-    @JoinColumn(name = "id_servicio")
-    private ServicioEntity servicio;
+    @JoinColumn(name = "id_detalle_servicio")
+    private DetalleServicioEntity detalleServicio;
 
     @Column(name = "tipo_notificacion")
     private String tipo;

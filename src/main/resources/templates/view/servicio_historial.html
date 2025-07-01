@@ -20,165 +20,106 @@
 <div layout:fragment="content">
     <div>
         <div class="d-sm-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
-            <div class="input-group" style="max-width: 350px; width: 100%;">
-                <input type="text" id="busquedaInventario" class="form-control bg-light border-0 small" placeholder="Buscar en historial de servicios..." aria-label="Search" aria-describedby="botonBuscar" />
+
+            <!-- Input de búsqueda -->
+            <div class="input-group mb-2 mb-md-0" style="max-width: 350px; width: 100%;">
+                <input type="text" id="busquedaInventario" class="form-control bg-light border-0 small"
+                       placeholder="Buscar en historial de servicios..." aria-label="Search" aria-describedby="botonBuscar" />
                 <div class="input-group-append">
                     <button class="btn" id="botonBuscar" style="background-color: #3665ff; color: white;" type="button">
                         <i class="fas fa-search fa-sm"></i>
                     </button>
                 </div>
             </div>
-            <div class="mt-3 mt-md-0">
-                <a href="#" class="btn" style="background-color: #3665ff; color: white;">
+
+            <!-- Botones de filtros y agregar -->
+            <div class="d-flex flex-wrap gap-2 mt-2 mt-md-0">
+
+                <form action="/servicio/historial" method="get">
+                    <button type="submit" class="btn btn-outline-primary">Todos</button>
+                </form>
+
+                <form action="/servicio/filtrar-pendientes" method="get">
+                    <button type="submit" class="btn btn-outline-warning">Pendientes</button>
+                </form>
+
+                <form action="/servicio/filtrar-vencidos" method="get">
+                    <button type="submit" class="btn btn-outline-danger">Vencidos</button>
+                </form>
+
+                <a href="/servicio/cliente" class="btn" style="background-color: #3665ff; color: white;">
                     <i class="fas fa-plus"></i> Agregar Servicio
                 </a>
+
             </div>
         </div>
+
         <!-- DataTable con estilo mejorado -->
         <div class="card shadow mb-4 text-secondary">
             <div class="card-header py-3" style="background-color: #3665ff; color: white;">
-                <h6 class="m-0 font-weight-bold">Listado de Clientes</h6>
+                <h6 class="m-0 font-weight-bold">Historial de Servicios</h6>
             </div>
             <div class="card-body">
                 <div class="table-responsive text-secondary">
                     <table class="table table-bordered table-striped table-hover table-sm" id="dataTable" width="100%" cellspacing="0">
                         <thead class="table-light">
-                            <tr>
-                                <th>Razón Social</th>
-                                <th>Servicio</th>
-                                <th>Estado</th>
-                                <th>Precio (S/)</th>
-                                <th>Adelanto (S/)</th>
-                                <th>Fecha de Contrato</th>
-                                <th>Fecha de Ejecución</th>
-                                <th>Vencimiento</th>
-                            </tr>
+                        <tr>
+                            <th>N#</th>
+                            <th>Nombre</th>
+                            <th>Servicio</th>
+                            <th>Estado</th>
+                            <th>Precio (S/)</th>
+                            <th>Fecha Ejecución</th>
+                            <th>Vencimiento</th>
+                            <th>Acciones</th> <!-- Nueva columna -->
+                        </tr>
                         </thead>
                         <tfoot>
-                            <tr>
-                                <th>Razón Social</th>
-                                <th>Servicio</th>
-                                <th>Estado</th>
-                                <th>Precio (S/)</th>
-                                <th>Adelanto (S/)</th>
-                                <th>Fecha de Contrato</th>
-                                <th>Fecha de Ejecución</th>
-                                <th>Vencimiento </th>
-                            </tr>
+                        <tr>
+                            <th>N#</th>
+                            <th>Cliente</th>
+                            <th>Servicio</th>
+                            <th>Estado</th>
+                            <th>Precio (S/)</th>
+                            <th>Fecha Ejecución</th>
+                            <th>Vencimiento</th>
+                            <th>Acciones</th> <!-- Nueva columna -->
+                        </tr>
                         </tfoot>
-                        <tbody class="text-secondary">
-                        <tr>
-                            <td>Comercial El Sol</td>
-                            <td>Fumigación</td>
-                            <td><span class="badge bg-success">Pagado</span></td>
-                            <td>1800.00</td>
-                            <td>900.00</td>
-                            <td>2024-05-12</td>
-                            <td>2024-05-15</td>
-                            <td>2025-05-15</td>
-                        </tr>
-                        <tr>
-                            <td>Inversiones Delta SAC</td>
-                            <td>Recarga de Extintores</td>
-                            <td><span class="badge bg-warning text-dark">Pendiente</span></td>
-                            <td>750.00</td>
-                            <td>0.00</td>
-                            <td>2024-06-01</td>
-                            <td>2024-06-03</td>
-                            <td>2025-06-03</td>
-                        </tr>
-                        <tr>
-                            <td>María Torres</td>
-                            <td>Fumigación</td>
-                            <td><span class="badge bg-primary">En Proceso</span></td>
-                            <td>650.00</td>
-                            <td>200.00</td>
-                            <td>2024-06-10</td>
-                            <td>2024-06-15</td>
-                            <td>2025-06-15</td>
-                        </tr>
-                        <tr>
-                            <td>Corporación Omega</td>
-                            <td>Recarga de Extintores</td>
-                            <td><span class="badge bg-success">Pagado</span></td>
-                            <td>980.00</td>
-                            <td>980.00</td>
-                            <td>2024-04-20</td>
-                            <td>2024-04-22</td>
-                            <td>2025-04-22</td>
-                        </tr>
-                        <tr>
-                            <td>Jessica Paredes</td>
-                            <td>Fumigación</td>
-                            <td><span class="badge bg-danger">Cancelado</span></td>
-                            <td>500.00</td>
-                            <td>0.00</td>
-                            <td>2024-05-05</td>
-                            <td>2024-05-10</td>
-                            <td>2025-05-10</td>
-                        </tr>
-                        <tr>
-                            <td>Grupo Vanguardia</td>
-                            <td>Fumigación</td>
-                            <td><span class="badge bg-warning text-dark">Pendiente</span></td>
-                            <td>2400.00</td>
-                            <td>1200.00</td>
-                            <td>2024-06-05</td>
-                            <td>2024-06-08</td>
-                            <td>2025-06-08</td>
-                        </tr>
-                        <tr>
-                            <td>Lucía Medina</td>
-                            <td>Recarga de Extintores</td>
-                            <td><span class="badge bg-success">Pagado</span></td>
-                            <td>300.00</td>
-                            <td>300.00</td>
-                            <td>2024-03-15</td>
-                            <td>2024-03-18</td>
-                            <td>2025-03-18</td>
-                        </tr>
-                        <tr>
-                            <td>ServiExpress SAC</td>
-                            <td>Fumigación</td>
-                            <td><span class="badge bg-primary">En Proceso</span></td>
-                            <td>1200.00</td>
-                            <td>600.00</td>
-                            <td>2024-06-12</td>
-                            <td>2024-06-14</td>
-                            <td>2025-06-14</td>
-                        </tr>
-                        <tr>
-                            <td>Los Portales</td>
-                            <td>Recarga de Extintores</td>
-                            <td><span class="badge bg-success">Pagado</span></td>
-                            <td>180.00</td>
-                            <td>180.00</td>
-                            <td>2024-01-20</td>
-                            <td>2024-01-25</td>
-                            <td>2025-01-25</td>
-                        </tr>
-                        <tr>
-                            <td>Juan Pérez</td>
-                            <td>Fumigación</td>
-                            <td><span class="badge bg-warning text-dark">Pendiente</span></td>
-                            <td>700.00</td>
-                            <td>200.00</td>
-                            <td>2024-06-16</td>
-                            <td>2024-06-18</td>
-                            <td>2025-06-18</td>
-                        </tr>
-                        <tr>
-                            <td>Ferretería La Unión</td>
-                            <td>Recarga de Extintores</td>
-                            <td><span class="badge bg-primary">En Proceso</span></td>
-                            <td>850.00</td>
-                            <td>400.00</td>
-                            <td>2024-06-10</td>
-                            <td>2024-06-12</td>
-                            <td>2025-06-12</td>
+                        <tbody>
+                        <tr th:each="detalle : ${ordenes}">
+                            <td th:text="${detalle.idDetalleServicio}">Código</td>
+                            <td th:text="${detalle.ordenServicio.cliente.nombreApellido}">Comercial El Sol</td>
+                            <td th:text="${detalle.tipoServicio.nombre}">Fumigación</td>
+
+                            <td>
+                <span th:switch="${detalle.estadoServicio}">
+                    <span th:case="'Cancelado'" class="badge bg-danger" th:text="${detalle.estadoServicio}">Cancelado</span>
+                    <span th:case="'Vencido'" class="badge bg-danger" th:text="${detalle.estadoServicio}">Cancelado</span>
+                    <span th:case="'Completado'" class="badge bg-success" th:text="${detalle.estadoServicio}">Completado</span>
+                    <span th:case="'Pendiente'" class="badge bg-warning" th:text="${detalle.estadoServicio}">Pendiente</span>
+                    <span th:case="'En Progreso'" class="badge bg-info" th:text="${detalle.estadoServicio}">En Progreso</span>
+                    <span th:case="*" class="badge bg-secondary" th:text="${detalle.estadoServicio}">Otro</span>
+                </span>
+                            </td>
+
+                            <td th:text="${#numbers.formatDecimal(detalle.pago, 1, 2)}">1800.00</td>
+                            <td th:text="${#dates.format(detalle.fechaRealizacion, 'yyyy-MM-dd')}">2024-05-15</td>
+                            <td th:text="${#dates.format(detalle.fechaVencimiento, 'yyyy-MM-dd')}"
+                                th:classappend="${T(java.time.LocalDate).now().until(detalle.fechaVencimiento.toLocalDate()).days <= 7} ? 'text-danger'">
+                                2025-05-15
+                            </td>
+
+                            <td>
+                                <a th:href="@{/cliente/ver/{id}(id=${detalle.ordenServicio.cliente.idCliente})}" class="text-info me-2" title="Ver Detalle">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a th:href="@{/servicio/editar/{id}(id=${detalle.ordenServicio.cliente.idCliente})}" class="text-warning me-2" title="Editar">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            </td>
                         </tr>
                         </tbody>
-
                     </table>
                 </div>
             </div>

@@ -1,4 +1,7 @@
 package com.solger.repository;
 
-public interface DistritoRepository {
+import com.solger.entity.DistritoEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface DistritoRepository extends JpaRepository<DistritoEntity, Integer> {
 }
