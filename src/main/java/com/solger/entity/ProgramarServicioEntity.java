@@ -3,6 +3,7 @@ package com.solger.entity;
 import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.util.Date;
@@ -21,6 +22,7 @@ public class ProgramarServicioEntity {
     @JoinColumn(name = "id_detalle_servicio")
     private DetalleServicioEntity detalleServicio;
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @Temporal(TemporalType.DATE)
     @Column(name = "fecha_programacion")
     private Date fecha;

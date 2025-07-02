@@ -17,7 +17,125 @@
 </div>
 
 <div layout:fragment="content">
+  <div class="container py-4">
+    <div class="border rounded p-4 bg-white">
+      <h5 class="mb-3"><i class="fa fa-edit me-2"></i>Editar Servicio</h5>
 
+      <form th:action="@{/programar/editar}" method="post" th:object="${servicio}">
+        <input type="hidden" th:field="*{idProgramarServicio}" />
+
+        <!-- ==================== 1. DATOS DE PROGRAMACIÓN ==================== -->
+        <div class="border rounded p-3 mb-4 bg-light">
+          <h6 class="fw-bold mb-3 text-primary">1. Programación del Servicio</h6>
+
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Técnico Asignado</label>
+              <select class="form-select" th:field="*{usuario.idTrabajador}">
+                <option th:each="trabajador : ${usuario}"
+                        th:value="${trabajador.idTrabajador}"
+                        th:text="${trabajador.nombre}">
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Estado del Servicio</label>
+              <select class="form-select" th:field="*{estadoServicio}">
+                <option value="Pendiente">Pendiente</option>
+                <option value="Completado">Completado</option>
+                <option value="En Ejecución">En Ejecución</option>
+                <option value="Cancelado">Cancelado</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Fecha de Programación</label>
+              <input type="date" class="form-control" th:field="*{fecha}">
+            </div>
+
+            <div class="col-md-12">
+              <label class="form-label">Observaciones del Técnico</label>
+              <textarea class="form-control" th:field="*{observaciones}" rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 2. INFORMACIÓN DEL CLIENTE ==================== -->
+        <div class="border rounded p-3 mb-4 bg-light">
+          <h6 class="fw-bold mb-3 text-primary">2. Información del Cliente</h6>
+
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">N° Orden de Servicio</label>
+              <input type="text" class="form-control" th:field="*{detalleServicio.ordenServicio.idOrdenServicio}" readonly>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Nombre del Cliente</label>
+              <input type="text" class="form-control" th:field="*{detalleServicio.ordenServicio.cliente.nombreApellido}" readonly>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Teléfono</label>
+              <input type="text" class="form-control" th:field="*{detalleServicio.ordenServicio.cliente.telefono}" readonly>
+            </div>
+
+            <div class="col-md-8">
+              <label class="form-label">Dirección del Servicio</label>
+              <input type="text" class="form-control" th:field="*{detalleServicio.ordenServicio.direccionServicio}" readonly>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Tipo de Servicio</label>
+              <input type="text" class="form-control" th:field="*{detalleServicio.tipoServicio.nombre}" readonly>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== 3. DETALLES ADICIONALES DEL SERVICIO ==================== -->
+        <div class="border rounded p-3 mb-4 bg-light">
+          <h6 class="fw-bold mb-3 text-primary">3. Detalles Adicionales</h6>
+
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Pago del Cliente</label>
+              <input type="text" class="form-control" th:field="*{detalleServicio.pago}" readonly>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Fecha Inicio Documento</label>
+              <input type="date" class="form-control" th:field="*{detalleServicio.fechaInicioDocumento}" readonly>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label">Fecha de Vencimiento</label>
+              <input type="date" class="form-control" th:field="*{detalleServicio.fechaVencimiento}" readonly>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Descripción</label>
+              <textarea class="form-control" th:field="*{detalleServicio.descripcion}" rows="2" readonly></textarea>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Información Adicional</label>
+              <textarea class="form-control" th:field="*{detalleServicio.informacionAdicional}" rows="2" readonly></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== BOTONES ==================== -->
+        <div class="col-12 mt-3">
+          <button type="submit" class="btn btn-success">
+            <i class="fa fa-save me-1"></i> Guardar Cambios
+          </button>
+          <a th:href="@{/programar/inicio}" class="btn btn-secondary ms-2">Cancelar</a>
+        </div>
+      </form>
+    </div>
+
+  </div>
 </div>
 </body>
 </html>

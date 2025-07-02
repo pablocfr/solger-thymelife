@@ -1,6 +1,12 @@
 package com.solger.controller;
 
+import com.solger.entity.DetalleServicioEntity;
+import com.solger.entity.PagoEntity;
+import com.solger.service.DetalleServicioService;
+import com.solger.service.PagoService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -8,8 +14,34 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/dashboard")
 public class DashboardController {
 
+    @Autowired
+    PagoService pagoService;
+
+    @Autowired
+    DetalleServicioService detalleServicioService;
+
     @GetMapping("/inicio")
-    public String paginaPrincipal() {
+    public String paginaPrincipal(Model model) {
+
+        long totalServicios = detalleServicioService.listarDetallesServicio().size();
+        long serviciosPendientes = detalleServicioService.obtenerDetalleServiciosPendientes().size();
+        long serviciosVencidos = detalleServicioService.listarDetallesServicio().stream()
+                .filter(s -> "Vencido".equals(s.getEstadoServicio()))
+                .count();
+
+        int porcentajePendientes = (int) ((double) serviciosPendientes / totalServicios * 100);
+
+        double totalMes = pagoService.obtenerPagosDelMesActual().stream().mapToDouble(PagoEntity::getMonto).sum();
+        double totalAnio = pagoService.obtenerPagosDelAnioActual().stream().mapToDouble(PagoEntity::getMonto).sum();
+
+
+
+        model.addAttribute("totalMes", totalMes);
+        model.addAttribute("totalAnio", totalAnio);
+        model.addAttribute("pendientes", serviciosPendientes);
+        model.addAttribute("vencidos", serviciosVencidos);
+        model.addAttribute("porcentajePendientes", porcentajePendientes);
+
         return "view/dashboard";
     }
 }

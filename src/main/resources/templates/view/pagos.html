@@ -18,11 +18,64 @@
 
     <div layout:fragment="content">
         <div>
-            <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                <h1 class="h2 mb-0 text-gray-800">Pagos</h1>
+            <!-- =================== FILTROS Y BÚSQUEDA =================== -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end flex-wrap gap-3 mb-4">
+                <!-- Barra de búsqueda -->
+                <div class="input-group" style="max-width: 350px; width: 100%;">
+                    <input type="text" id="busquedaInventario" class="form-control" placeholder="Buscar en los clientes..." />
+                    <div class="input-group-append">
+                        <button class="btn" style="background-color: #3665ff; color: white; border-radius: 0 5px 5px 0" type="button">
+                            <i class="fas fa-search fa-sm"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <p>Agregar contenido...........</p>
+            <!-- =================== TABLA DE PAGOS =================== -->
+            <div class="card shadow mb-4 text-secondary">
+                <div class="card-header py-3" style="background-color: #3665ff; color: white;">
+                    <h6 class="m-0 font-weight-bold">Pagos</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive text-secondary">
+                        <table class="table table-bordered table-striped table-hover table-sm" id="dataTable">
+                            <thead>
+                            <tr>
+                                <th>N° Pago</th>
+                                <th>N° Servicio</th>
+                                <th>Método de Pago</th>
+                                <th>Fecha de Pago</th>
+                                <th>Pago</th>
+                                <th>Adicional</th>
+                                <th>Total a Pagar</th>
+                                <th>Estado</th>
+                                <th>Procesar Pago</th>
+                            </tr>
+                            </thead>
+                            <tbody class="text-secondary">
+                            <tr th:each="lista : ${pagos}">
+                                <td th:text="${lista.idPago}">ID Pago</td>
+                                <td th:text="${lista.programarServicio.detalleServicio.idDetalleServicio}">ID Servicio</td>
+                                <td th:text="${lista.metodoPago}">Método de Pago</td>
+                                <td th:text="${#dates.format(lista.fechaPago, 'dd/MM/yyyy')}">Fecha</td>
+                                <td th:text="${lista.monto}">Monto</td>
+                                <td th:text="${lista.estado}">Estado</td>
+                                <td th:text="${lista.montoAdicional}">Adicional</td>
+                                <td th:text="${lista.totalPago}">Total</td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <!-- Procesar/Visualizar Pago -->
+                                        <a th:href="@{/pago/editar/{id}(id=${lista.idPago})}" class="text text-success" title="Procesar Pago">
+                                            <i class="fas fa-file-invoice-dollar"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </body>

@@ -18,36 +18,35 @@
 
     <div layout:fragment="content">
         <div>
-            <div class="d-sm-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-end flex-wrap gap-3 mb-4">
 
                 <!-- =================== BARRA DE BÚSQUEDA =================== -->
-                <div class="input-group" style="max-width: 350px; width: 100%;">
+                <div class="input-group" style="min-width: 280px; max-width: 500px; flex: 1;">
                     <input type="text" id="busquedaInventario" class="form-control" placeholder="Buscar en los clientes..." />
                     <div class="input-group-append">
-                        <button class="btn" style="background-color: #3665ff; color: white; border-radius: 0 5px 5px 0" type="button">
+                        <button class="btn" style="background-color: #3665ff; color: white;" type="button">
                             <i class="fas fa-search fa-sm"></i>
                         </button>
                     </div>
-                    <!-- =================== BOTÓN VER TODOS =================== -->
-                    <form action="/programar/inicio" method="get" class="my-3 text-secondary" style="max-width: 350px;">
-                        <button type="submit" class="btn btn-primary w-100">Ver Todos</button>
-                    </form>
                 </div>
 
-                <!-- =================== FILTRO POR FECHAS =================== -->
-                <form action="/programar/filtrar-fecha" method="get" class="my-3 text-secondary" style="max-width: 350px;">
-                    <div class="input-group mb-2">
-                        <label class="me-2">Desde:</label>
-                        <input type="date" name="fechaInicio" class="form-control" required>
-                    </div>
-                    <div class="input-group mb-2">
-                        <label class="me-2">Hasta:</label>
-                        <input type="date" name="fechaFinal" class="form-control" required>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                <!-- =================== BOTÓN VER TODOS =================== -->
+                <form action="/programar/inicio" method="get" style="min-width: 200px; max-width: 250px; width: 100%;">
+                    <button type="submit" class="btn btn-outline-primary w-100">Ver Todos</button>
                 </form>
 
-
+                <!-- =================== FILTRO POR FECHAS =================== -->
+                <form action="/programar/filtrar-fecha" method="get" class="text-secondary" style="min-width: 280px; max-width: 350px; width: 100%;">
+                    <div class="mb-2 d-flex align-items-center gap-2">
+                        <label class="mb-0">Desde:</label>
+                        <input type="date" name="fechaInicio" class="form-control" required>
+                    </div>
+                    <div class="mb-2 d-flex align-items-center gap-2">
+                        <label class="mb-0">Hasta:</label>
+                        <input type="date" name="fechaFinal" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Buscar Fecha de Servicio</button>
+                </form>
 
             </div>
 
@@ -65,10 +64,10 @@
                                 <th>N#</th>
                                 <th>Nombre</th>
                                 <th>Dirección de Servicio</th>
-                                <th>Teléfono</th>
                                 <th>Tipo Servicio</th>
                                 <th>Trabajador Asig.</th>
                                 <th>Fecha de Servicio</th>
+                                <th>Estado</th>
                                 <th>Acciones</th>
                             </tr>
                             </thead>
@@ -78,21 +77,35 @@
                                 <td th:text="${lista.idProgramarServicio}">ID</td>
                                 <td th:text="${lista.detalleServicio.ordenServicio.cliente.nombreApellido}">Nombre</td>
                                 <td th:text="${lista.detalleServicio.ordenServicio.direccionServicio}">Dirección</td>
-                                <td th:text="${lista.detalleServicio.ordenServicio.cliente.telefono}">Teléfono</td>
                                 <td th:text="${lista.detalleServicio.tipoServicio.nombre}">Tipo</td>
                                 <td th:text="${lista.usuario != null ? lista.usuario.nombre : 'Sin asignar'}">Trabajador</td>
                                 <td th:text="${lista.fecha}">Fecha</td>
                                 <td>
-                                    <a th:href="@{/cliente/ver/{id}(id=${lista.idProgramarServicio})}" class="text-info me-2" title="Ver Detalle">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
-                                    <a th:href="@{/programar/editar/{id}(id=${lista.idProgramarServicio})}" class="text-warning me-2" title="Asignar Detalle">
-                                        <i class="fas fa-edit"></i>
-                                    </a>
-                                    <a th:href="@{/cliente/eliminar/{id}(id=${lista.idProgramarServicio})}" class="text-danger" onclick="return confirm('¿Seguro que desea cancelar el servicio programado?')">
-                                        <i class="fas fa-trash-alt"></i>
-                                    </a>
+                                    <span th:switch="${lista.estadoServicio}">
+                                        <span th:case="'Cancelado'" class="badge bg-danger" th:text="${lista.estadoServicio}">Cancelado</span>
+                                        <span th:case="'Completado'" class="badge bg-success" th:text="${lista.estadoServicio}">Completado</span>
+                                        <span th:case="'Pendiente'" class="badge bg-warning" th:text="${lista.estadoServicio}">Pendiente</span>
+                                        <span th:case="'En Ejecución'" class="badge bg-info" th:text="${lista.estadoServicio}">En Progreso</span>
+                                        <span th:case="*" class="badge bg-secondary" th:text="${lista.estadoServicio}">Otro</span>
+                                    </span>
                                 </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <!-- Botón: Asignar Detalle -->
+                                        <a th:href="@{/programar/editar/{id}(id=${lista.idProgramarServicio})}" class="text-warning" title="Asignar Detalle">
+                                            <i class="fas fa-clipboard"></i>
+                                        </a>
+
+                                        <!-- Botón: Cancelar Servicio -->
+                                        <form th:action="@{/programar/cancelar/{id}(id=${lista.idProgramarServicio})}" method="post"
+                                              onsubmit="return confirm('¿Seguro que desea cancelar el servicio programado?')">
+                                            <button type="submit" class="btn btn-link text-danger p-0" title="Cancelar servicio">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+
                             </tr>
                             </tbody>
                         </table>

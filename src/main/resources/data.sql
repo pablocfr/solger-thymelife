@@ -230,6 +230,7 @@ CREATE TABLE pago (
                       id_programacion INT,
                       monto DECIMAL(10,2),
                       monto_adicional DECIMAL(10,2),
+                      total_pago DECIMAL(10,2),
                       fecha_ingreso DATE,
                       metodo_pago VARCHAR(50),
                       estado_pago VARCHAR(15) DEFAULT 'Pendiente',
@@ -244,7 +245,7 @@ INSERT INTO pago (id_programacion, monto, monto_adicional, fecha_ingreso, metodo
                                                                                                           (4, 800.00, 0.00, '2025-06-15', 'Transferencia Bancaria', 'Pago final consultoría SEO.'),
                                                                                                           (5, 200.00, 0.00, '2025-06-17', 'Cheque', 'Adelanto auditoría.'),
                                                                                                           (6, 500.00, 50.00, '2025-06-20', 'Transferencia Bancaria', 'Pago por instalación de software y cargo adicional por configuración remota.'),
-                                                                                                          (7, 600.00, 0.00, '2025-06-22', 'Tarjeta de Crédito', 'Pago por capacitación.'),
+                                                                                                          (7, 600.00, 0.00, '2025-07-22', 'Tarjeta de Crédito', 'Pago por capacitación.'),
                                                                                                           (8, 300.00, 0.00, '2025-06-24', 'Efectivo', 'Adelanto diseño BD.'),
                                                                                                           (9, 300.00, 0.00, '2025-06-27', 'Transferencia Bancaria', 'Pago por soporte eventos.'),
                                                                                                           (10, 750.00, 0.00, '2025-06-30', 'Tarjeta de Crédito', 'Adelanto ciberseguridad.');

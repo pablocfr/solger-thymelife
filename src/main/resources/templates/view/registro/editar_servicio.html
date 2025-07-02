@@ -17,69 +17,87 @@
             <form th:action="@{/servicio/editar}" method="post" th:object="${servicio}">
                 <input type="hidden" th:field="*{idDetalleServicio}" />
 
-                <div class="row g-3 align-items-end">
-                    <div class="col-md-4">
-                        <label class="form-label">Tipo de Servicio</label>
-                        <select class="form-select" th:field="*{tipoServicio.idTipoServicio}">
-                            <option th:each="tipo : ${tiposServicios}"
-                                    th:value="${tipo.idTipoServicio}"
-                                    th:text="${tipo.nombre}">
-                            </option>
-                        </select>
-                    </div>
+                <!-- ==================== 1. DATOS GENERALES DEL SERVICIO ==================== -->
+                <div class="border rounded p-3 mb-4 bg-light">
+                    <h6 class="fw-bold mb-3 text-primary">1. Datos Generales del Servicio</h6>
 
-                    <div class="col-md-2">
-                        <label class="form-label">Estado</label>
-                        <select class="form-select" th:field="*{estadoServicio}">
-                            <option value="Pendiente">Pendiente</option>
-                            <option value="Completado">Completado</option>
-                            <option value="En Progreso">En Progreso</option>
-                            <option value="Vencido">Vencido</option>
-                        </select>
-                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Tipo de Servicio</label>
+                            <select class="form-select" th:field="*{tipoServicio.idTipoServicio}">
+                                <option th:each="tipo : ${tiposServicios}"
+                                        th:value="${tipo.idTipoServicio}"
+                                        th:text="${tipo.nombre}">
+                                </option>
+                            </select>
+                        </div>
 
-                    <div class="col-md-2">
-                        <label class="form-label">Pago (S/)</label>
-                        <input type="number" step="0.01" class="form-control" th:field="*{pago}" required>
-                    </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Estado</label>
+                            <select class="form-select" th:field="*{estadoServicio}">
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Completado">Completado</option>
+                                <option value="En Progreso">En Progreso</option>
+                                <option value="Vencido">Vencido</option>
+                            </select>
+                        </div>
 
-                    <div class="col-md-4">
-                        <label class="form-label">Descripción</label>
-                        <input type="text" class="form-control" th:field="*{descripcion}">
-                    </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Pago (S/)</label>
+                            <input type="number" step="0.01" class="form-control" th:field="*{pago}" required>
+                        </div>
 
-                    <div class="col-md-3">
-                        <label class="form-label">Fecha Realización</label>
-                        <input type="date" class="form-control" th:field="*{fechaRealizacion}">
-                    </div>
-
-                    <div class="col-md-3">
-                        <label class="form-label">Inicio Documento</label>
-                        <input type="date" class="form-control" th:field="*{fechaInicioDocumento}">
-                    </div>
-
-                    <div class="col-md-3">
-                        <label class="form-label">Vencimiento</label>
-                        <input type="date" class="form-control" th:field="*{fechaVencimiento}">
-                    </div>
-
-                    <div class="col-md-3">
-                        <label class="form-label">Info. Adicional</label>
-                        <input type="text" class="form-control" th:field="*{informacionAdicional}">
-                    </div>
-
-                    <div class="col-12 mt-3">
-                        <button type="submit" class="btn btn-success">
-                            <i class="fa fa-save me-1"></i> Guardar Cambios
-                        </button>
-                        <a th:href="@{/servicio/historial}" class="btn btn-secondary ms-2">Cancelar</a>
+                        <div class="col-md-12">
+                            <label class="form-label">Descripción del Servicio</label>
+                            <input type="text" class="form-control" th:field="*{descripcion}">
+                        </div>
                     </div>
                 </div>
-            </form>
 
+                <!-- ==================== 2. FECHAS DEL DOCUMENTO ==================== -->
+                <div class="border rounded p-3 mb-4 bg-light">
+                    <h6 class="fw-bold mb-3 text-primary">2. Fechas del Documento</h6>
+
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Fecha de Realización</label>
+                            <input type="date" class="form-control" th:field="*{fechaRealizacion}">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Fecha de Inicio</label>
+                            <input type="date" class="form-control" th:field="*{fechaInicioDocumento}">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Fecha de Vencimiento</label>
+                            <input type="date" class="form-control" th:field="*{fechaVencimiento}">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== 3. INFORMACIÓN ADICIONAL ==================== -->
+                <div class="border rounded p-3 mb-4 bg-light">
+                    <h6 class="fw-bold mb-3 text-primary">3. Información Adicional</h6>
+
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Información Adicional</label>
+                            <input type="text" class="form-control" th:field="*{informacionAdicional}">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== BOTONES ==================== -->
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fa fa-save me-1"></i> Guardar Cambios
+                    </button>
+                    <a th:href="@{/servicio/historial}" class="btn btn-secondary ms-2">Cancelar</a>
+                </div>
+            </form>
         </div>
     </div>
-
 </div>
 </body>
 </html>

@@ -1,5 +1,9 @@
 package com.solger.service;
 
+import com.solger.entity.UsuarioEntity;
+
+import java.util.List;
+
 public interface UsuarioService {
 
     void registrarUsuario(String username, String password, String role);
@@ -9,5 +13,5 @@ public interface UsuarioService {
     void eliminarUsuario(String username);
     String obtenerRolUsuario(String username);
     void actualizarRolUsuario(String username, String newRole);
-
+    List<UsuarioEntity> listarUsuarios();
 }

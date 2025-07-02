@@ -2,6 +2,7 @@ package com.solger.controller;
 
 import com.solger.entity.ProgramarServicioEntity;
 import com.solger.service.ProgramarServicioService;
+import com.solger.service.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
@@ -22,6 +23,8 @@ public class ProgramarController {
     @Autowired
     private ProgramarServicioService serviceProgramar;
 
+    @Autowired
+    private UsuarioService usuarioService;
     /**
      * Muestra la lista de todos los servicios programados.
      * Carga la lista en el modelo para su visualización en la vista correspondiente.
@@ -49,6 +52,7 @@ public class ProgramarController {
     public String editarProgramacionGet(@PathVariable ("id") Integer id, Model model){
         // Obtiene la programación por ID y la agrega al modelo.
         ProgramarServicioEntity programado = serviceProgramar.obtenerServicioPorId(id);
+        model.addAttribute("usuario", usuarioService.listarUsuarios());
         model.addAttribute("servicio", programado);
         return "/view/programacion/editar_programacion";
     }
@@ -76,4 +80,10 @@ public class ProgramarController {
         return "/view/programacion/servicio_programar";
     }
 
+    @PostMapping("/cancelar/{id}")
+    public String cancelarProgramacion(@PathVariable("id") Integer id) {
+        // Cancela la programación de servicio por ID.
+        serviceProgramar.cancelarProgramacion(id);
+        return "redirect:/programar/inicio";
+    }
 }

@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.Date;
 import java.util.List;
 
 // Repositorio para operaciones CRUD y consultas personalizadas sobre DetalleServicioEntity
@@ -27,5 +28,7 @@ public interface DetalleServicioRepository extends JpaRepository<DetalleServicio
     @Modifying
     @Query("UPDATE DetalleServicioEntity d SET d.estadoServicio = :estado WHERE d.idDetalleServicio = :id")
     void actualizarEstado(@Param("id") Integer id, @Param("estado") String estado);
+
+    List<DetalleServicioEntity> findByFechaVencimientoBetween(Date fechaInicio, Date fechaFin);
 
 }

@@ -46,7 +46,7 @@ public class ProgramarServicioServiceImpl implements ProgramarServicioService {
      */
     @Transactional
     @Override
-    public void programarServicio(DetalleServicioEntity detalleServicio) {
+    public ProgramarServicioEntity  programarServicio(DetalleServicioEntity detalleServicio) {
 
         ProgramarServicioEntity programacion = new ProgramarServicioEntity();
 
@@ -55,7 +55,7 @@ public class ProgramarServicioServiceImpl implements ProgramarServicioService {
         programacion.setEstadoServicio("Pendiente");
 
         // Guarda la programación en la base de datos.
-        repository.save(programacion);
+        return repository.save(programacion);
     }
 
     /**
@@ -93,12 +93,26 @@ public class ProgramarServicioServiceImpl implements ProgramarServicioService {
         ProgramarServicioEntity programacion = repository.findById(programarServicio.getIdProgramarServicio())
                 .orElseThrow(() -> new RuntimeException("Programación no encontrada con ID: " + programarServicio.getIdProgramarServicio()));
 
+        Integer idDetalle = programacion.getDetalleServicio().getIdDetalleServicio();
+        DetalleServicioEntity detalle = detalleServicioService.obtenerDetallePorId(idDetalle);
+
         programacion.setFecha(programarServicio.getFecha());
         programacion.setUsuario(programarServicio.getUsuario());
         programacion.setEstadoServicio(programarServicio.getEstadoServicio());
         programacion.setObservaciones(programarServicio.getObservaciones());
 
         repository.save(programacion);
+
+        if("En Ejecución".equals(programarServicio.getEstadoServicio())){
+            detalle.setEstadoServicio("En Progreso");
+            detalleServicioService.actualizarDetalleServicio(detalle);
+        } else if("Completado".equals(programarServicio.getEstadoServicio())){
+            detalle.setEstadoServicio("Completado");
+            detalleServicioService.actualizarDetalleServicio(detalle);
+        } else if("Cancelado".equals(programarServicio.getEstadoServicio())){
+            detalle.setEstadoServicio("Cancelado");
+            detalleServicioService.actualizarDetalleServicio(detalle);
+        }
     }
 
     /**

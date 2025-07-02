@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -74,5 +75,10 @@ public class DetalleServicioImpl implements DetalleServicioService {
     @Override
     public void actualizarEstado(Integer id, String estado) {
         repository.actualizarEstado(id, estado);
+    }
+
+    @Override
+    public List<DetalleServicioEntity> filtrarEntreFechaVencimiento(Date fechaInicio, Date fechaFin) {
+        return repository.findByFechaVencimientoBetween(fechaInicio, fechaFin);
     }
 }

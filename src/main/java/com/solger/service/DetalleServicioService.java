@@ -2,6 +2,7 @@ package com.solger.service;
 
 import com.solger.entity.DetalleServicioEntity;
 
+import java.util.Date;
 import java.util.List;
 
 // Interfaz para la lógica de negocio relacionada con los detalles de servicio
@@ -31,4 +32,6 @@ public interface DetalleServicioService {
 
     // Actualiza el estado de un detalle de servicio por su ID
     void actualizarEstado(Integer id, String estado);
+
+    List<DetalleServicioEntity> filtrarEntreFechaVencimiento(Date fechaInicio, Date fechaFin);
 }

@@ -2,8 +2,10 @@ package com.solger.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
+import java.util.Date;
 
 @Data
 @Entity
@@ -25,8 +27,13 @@ public class PagoEntity {
     @Column(name = "monto_adicional")
     private Double montoAdicional;
 
+    @Column(name = "total_pago")
+    private Double totalPago;
+
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @Temporal(TemporalType.DATE)
     @Column(name = "fecha_ingreso")
-    private LocalDate fechaPago;
+    private Date fechaPago;
 
     @Column(name = "metodo_pago")
     private String metodoPago;

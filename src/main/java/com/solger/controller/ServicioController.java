@@ -264,14 +264,10 @@ public class ServicioController {
         // Guarda la orden de servicio en la base de datos.
         ordenServicioService.registrarServicio(orden);
 
-        // Programa automáticamente los servicios asociados a la orden.
+        // Programa y registra el pago SOLO de los servicios recién creados
         for (DetalleServicioEntity detalle : orden.getDetalles()) {
-            programarServicioService.programarServicio(detalle);
-        }
-
-        // Registra los pagos para cada programación de servicio.
-        for (ProgramarServicioEntity programacion : programarServicioService.listarProgramacionServicios()) {
-            pagoService.registrarPago(programacion);
+            ProgramarServicioEntity programado = programarServicioService.programarServicio(detalle);
+            pagoService.registrarPago(programado);
         }
 
         // Nota: la sesión no se limpia aquí, se hace en cerrarSesion.
@@ -359,6 +355,15 @@ public class ServicioController {
         return "view/servicio_historial"; // Nombre de la vista para mostrar el historial
     }
 
+    @GetMapping("/filtrar-fecha-vencimiento")
+    public String filtrarFechaVencimiento(@RequestParam("fechaInicio") @DateTimeFormat(pattern = "yyyy-MM-dd") Date fechaInicio,
+                                        @RequestParam("fechaFinal") @DateTimeFormat(pattern = "yyyy-MM-dd") Date fechaFinal,
+                                        Model model) {
+        // Filtra las programaciones por fecha y las agrega al modelo.
+        model.addAttribute("ordenes", detalleServicioService.filtrarEntreFechaVencimiento(fechaInicio, fechaFinal));
+        return "/view/servicio_historial";
+    }
+
     // ========================= EDICIÓN DE SERVICIOS =========================
 
     /**
@@ -387,6 +392,15 @@ public class ServicioController {
     public String editarServicioPost(@ModelAttribute("servicio") DetalleServicioEntity detalle) {
         detalleServicioService.actualizarDetalleServicio(detalle);
         return "redirect:/servicio/historial"; // O redirige a donde muestres los servicios
+    }
+
+    // ========================= VER DE SERVICIOS =========================
+
+    @GetMapping("/ver/{id}")
+    public String verServicio(@PathVariable ("id") Integer id, Model model) {
+        DetalleServicioEntity detalle = detalleServicioService.obtenerDetallePorId(id);
+        model.addAttribute("servicio", detalle);
+        return "view/registro/detalle-servicio";
     }
 
     // ...fin del controlador...

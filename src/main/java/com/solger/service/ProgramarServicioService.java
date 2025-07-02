@@ -9,10 +9,11 @@ import java.util.List;
 public interface ProgramarServicioService {
     // Aquí puedes definir los métodos que necesites para el servicio de programación de servicios
     // Por ejemplo:
-    void programarServicio(DetalleServicioEntity detalleServicio);
+    ProgramarServicioEntity  programarServicio(DetalleServicioEntity detalleServicio);
     void cancelarProgramacion(Integer id);
     void actualizarProgramacion(ProgramarServicioEntity programarServicio);
     ProgramarServicioEntity obtenerServicioPorId(Integer id);
     List<ProgramarServicioEntity> listarProgramacionServicios();
     List<ProgramarServicioEntity> listarProgramacionPorFecha(Date fechainicio, Date fechafin);
+
 }

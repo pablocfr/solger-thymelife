@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/view/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div layout:fragment="busqueda">
+    <div class="d-flex align-items-center">
+        <i class="fas fa-calendar-check fa-lg text-info me-3" style="min-width: 32px;"></i>
+        <div>
+            <h5 class="mb-0 text-dark fw-bold">Detalle de Servicio</h5>
+            <small class="text-muted">Ver detalle de servicio detallado</small>
+        </div>
+    </div>
+</div>
+
+<div layout:fragment="content">
+    <div class="container py-4">
+    <div class="border rounded p-4 bg-white">
+        <h5 class="mb-4 text-primary">
+            <i class="fa fa-file-alt me-2"></i> Detalle Completo del Servicio
+        </h5>
+
+        <!-- ========== 1. INFORMACIÓN DEL SERVICIO ========== -->
+        <div class="border rounded p-3 mb-4 bg-light">
+            <h6 class="fw-bold text-primary mb-3">1. Información del Servicio</h6>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Tipo de Servicio</label>
+                    <input type="text" class="form-control" th:value="${servicio.tipoServicio.nombre}" readonly>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Estado del Servicio</label>
+                    <input type="text" class="form-control" th:value="${servicio.estadoServicio}" readonly>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Pago Pactado (S/)</label>
+                    <input type="text" class="form-control" th:value="${servicio.pago}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Fecha de Realización</label>
+                    <input type="date" class="form-control" th:value="${#dates.format(servicio.fechaRealizacion, 'yyyy-MM-dd')}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Inicio Documento</label>
+                    <input type="date" class="form-control" th:value="${#dates.format(servicio.fechaInicioDocumento, 'yyyy-MM-dd')}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Vencimiento</label>
+                    <input type="date" class="form-control" th:value="${#dates.format(servicio.fechaVencimiento, 'yyyy-MM-dd')}" readonly>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label">Descripción</label>
+                    <textarea class="form-control" th:text="${servicio.descripcion}" rows="2" readonly></textarea>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label">Información Adicional</label>
+                    <textarea class="form-control" th:text="${servicio.informacionAdicional}" rows="2" readonly></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 2. ORDEN DE SERVICIO ========== -->
+        <div class="border rounded p-3 mb-4 bg-light">
+            <h6 class="fw-bold text-primary mb-3">2. Orden de Servicio</h6>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">N° Orden</label>
+                    <input type="text" class="form-control" th:value="${servicio.ordenServicio.idOrdenServicio}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Fecha de Contratación</label>
+                    <input type="date" class="form-control" th:value="${#dates.format(servicio.ordenServicio.fechaContratacion, 'yyyy-MM-dd')}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Dirección del Servicio</label>
+                    <input type="text" class="form-control" th:value="${servicio.ordenServicio.direccionServicio}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Adelanto (S/)</label>
+                    <input type="text" class="form-control" th:value="${servicio.ordenServicio.adelanto}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Total Cobrado (S/)</label>
+                    <input type="text" class="form-control" th:value="${servicio.ordenServicio.totalCobrado}" readonly>
+                </div>
+
+                <div class="col-md-12">
+                    <label class="form-label">Observaciones de la Orden</label>
+                    <textarea class="form-control" th:text="${servicio.ordenServicio.informacionAdicional}" rows="2" readonly></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 3. DATOS DEL CLIENTE ========== -->
+        <div class="border rounded p-3 mb-4 bg-light">
+            <h6 class="fw-bold text-primary mb-3">3. Información del Cliente</h6>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Nombre y Apellido</label>
+                    <input type="text" class="form-control" th:value="${servicio.ordenServicio.cliente.nombreApellido}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Razón Social</label>
+                    <input type="text" class="form-control" th:value="${servicio.ordenServicio.cliente.razonSocial}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">RUC</label>
+                    <input type="text" class="form-control" th:value="${servicio.ordenServicio.cliente.ruc}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" th:value="${servicio.ordenServicio.cliente.telefono}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Correo</label>
+                    <input type="email" class="form-control" th:value="${servicio.ordenServicio.cliente.correo}" readonly>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Giro del Negocio</label>
+                    <input type="text" class="form-control" th:value="${servicio.ordenServicio.cliente.giroNegocio}" readonly>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Dirección</label>
+                    <input type="text" class="form-control" th:value="${servicio.ordenServicio.cliente.direccion}" readonly>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Distrito</label>
+                    <input type="text" class="form-control" th:value="${servicio.ordenServicio.cliente.distrito.nombre}" readonly>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== BOTONES ========== -->
+        <div class="mt-3">
+            <a th:href="@{/servicio/historial}" class="btn btn-secondary">
+                <i class="fa fa-arrow-left me-1"></i> Volver al Historial
+            </a>
+        </div>
+    </div>
+</div>
+
+</div>
+</body>
+</html>
