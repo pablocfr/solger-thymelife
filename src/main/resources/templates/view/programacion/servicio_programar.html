@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{/view/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div layout:fragment="busqueda">
+    <div class="d-flex align-items-center">
+        <i class="fas fa-calendar-check fa-lg text-info me-3" style="min-width: 32px;"></i>
+        <div>
+            <h5 class="mb-0 text-dark fw-bold">Programar Servicio</h5>
+            <small class="text-muted">Organiza y agenda servicios con clientes</small>
+        </div>
+    </div>
+</div>
+
+    <div layout:fragment="content">
+        <div>
+            <div class="d-sm-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+
+                <!-- =================== BARRA DE BÚSQUEDA =================== -->
+                <div class="input-group" style="max-width: 350px; width: 100%;">
+                    <input type="text" id="busquedaInventario" class="form-control" placeholder="Buscar en los clientes..." />
+                    <div class="input-group-append">
+                        <button class="btn" style="background-color: #3665ff; color: white; border-radius: 0 5px 5px 0" type="button">
+                            <i class="fas fa-search fa-sm"></i>
+                        </button>
+                    </div>
+                    <!-- =================== BOTÓN VER TODOS =================== -->
+                    <form action="/programar/inicio" method="get" class="my-3 text-secondary" style="max-width: 350px;">
+                        <button type="submit" class="btn btn-primary w-100">Ver Todos</button>
+                    </form>
+                </div>
+
+                <!-- =================== FILTRO POR FECHAS =================== -->
+                <form action="/programar/filtrar-fecha" method="get" class="my-3 text-secondary" style="max-width: 350px;">
+                    <div class="input-group mb-2">
+                        <label class="me-2">Desde:</label>
+                        <input type="date" name="fechaInicio" class="form-control" required>
+                    </div>
+                    <div class="input-group mb-2">
+                        <label class="me-2">Hasta:</label>
+                        <input type="date" name="fechaFinal" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                </form>
+
+
+
+            </div>
+
+            <!-- =================== TABLA DE SERVICIOS PROGRAMADOS =================== -->
+            <div class="card shadow mb-4 text-secondary">
+                <div class="card-header py-3" style="background-color: #3665ff; color: white;">
+                    <h6 class="m-0 font-weight-bold">Listado de Servicios Programados</h6>
+                </div>
+
+                <div class="card-body">
+                    <div class="table-responsive text-secondary">
+                        <table class="table table-bordered table-striped table-hover table-sm" id="dataTable">
+                            <thead>
+                            <tr>
+                                <th>N#</th>
+                                <th>Nombre</th>
+                                <th>Dirección de Servicio</th>
+                                <th>Teléfono</th>
+                                <th>Tipo Servicio</th>
+                                <th>Trabajador Asig.</th>
+                                <th>Fecha de Servicio</th>
+                                <th>Acciones</th>
+                            </tr>
+                            </thead>
+
+                            <tbody class="text-secondary">
+                            <tr th:each="lista : ${serviciosProgramados}">
+                                <td th:text="${lista.idProgramarServicio}">ID</td>
+                                <td th:text="${lista.detalleServicio.ordenServicio.cliente.nombreApellido}">Nombre</td>
+                                <td th:text="${lista.detalleServicio.ordenServicio.direccionServicio}">Dirección</td>
+                                <td th:text="${lista.detalleServicio.ordenServicio.cliente.telefono}">Teléfono</td>
+                                <td th:text="${lista.detalleServicio.tipoServicio.nombre}">Tipo</td>
+                                <td th:text="${lista.usuario != null ? lista.usuario.nombre : 'Sin asignar'}">Trabajador</td>
+                                <td th:text="${lista.fecha}">Fecha</td>
+                                <td>
+                                    <a th:href="@{/cliente/ver/{id}(id=${lista.idProgramarServicio})}" class="text-info me-2" title="Ver Detalle">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a th:href="@{/programar/editar/{id}(id=${lista.idProgramarServicio})}" class="text-warning me-2" title="Asignar Detalle">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a th:href="@{/cliente/eliminar/{id}(id=${lista.idProgramarServicio})}" class="text-danger" onclick="return confirm('¿Seguro que desea cancelar el servicio programado?')">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

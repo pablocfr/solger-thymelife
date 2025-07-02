@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
 
 public interface ProgramarServicioRepository extends JpaRepository<ProgramarServicioEntity, Integer> {
@@ -18,6 +19,5 @@ public interface ProgramarServicioRepository extends JpaRepository<ProgramarServ
     @Query("UPDATE ProgramarServicioEntity p SET p.estadoServicio = :estado WHERE p.idProgramarServicio = :id")
     void cancelarProgramacion(@Param("estado") String estado, @Param("id") Integer id);
 
-    @Query("SELECT p FROM ProgramarServicioEntity p WHERE p.fecha = :fecha")
-    List<ProgramarServicioEntity> getByFechaProgramacion(@Param("fecha") LocalDate fecha);
+    List<ProgramarServicioEntity> findByFechaBetween(Date fechaAfter, Date fechaBefore);
 }

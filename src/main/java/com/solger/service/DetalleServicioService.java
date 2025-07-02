@@ -26,6 +26,9 @@ public interface DetalleServicioService {
     // Obtiene todos los detalles de servicio con estado 'Pendiente'
     List<DetalleServicioEntity> obtenerDetalleServiciosPendientes();
 
+    // Obtiene todos los detalles de servicio con estado 'En Progreso'
+    List<DetalleServicioEntity> obtenerDetalleServiciosEnProgreso();
+
     // Actualiza el estado de un detalle de servicio por su ID
     void actualizarEstado(Integer id, String estado);
 }

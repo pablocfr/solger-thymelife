@@ -43,6 +43,10 @@
                     <button type="submit" class="btn btn-outline-warning">Pendientes</button>
                 </form>
 
+                <form action="/servicio/filtrar-en-progreso" method="get">
+                    <button type="submit" class="btn btn-outline-success">En Progreso</button>
+                </form>
+
                 <form action="/servicio/filtrar-vencidos" method="get">
                     <button type="submit" class="btn btn-outline-danger">Vencidos</button>
                 </form>
@@ -106,7 +110,7 @@
                             <td th:text="${#numbers.formatDecimal(detalle.pago, 1, 2)}">1800.00</td>
                             <td th:text="${#dates.format(detalle.fechaRealizacion, 'yyyy-MM-dd')}">2024-05-15</td>
                             <td th:text="${#dates.format(detalle.fechaVencimiento, 'yyyy-MM-dd')}"
-                                th:classappend="${T(java.time.LocalDate).now().until(detalle.fechaVencimiento.toLocalDate()).days <= 7} ? 'text-danger'">
+                                th:classappend="${T(java.time.LocalDate).now().until(detalle.fechaVencimiento.toLocalDate()).days <= 7} ? 'text-danger text-bold'">
                                 2025-05-15
                             </td>
 

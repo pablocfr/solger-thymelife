@@ -21,6 +21,7 @@ public class ProgramarServicioEntity {
     @JoinColumn(name = "id_detalle_servicio")
     private DetalleServicioEntity detalleServicio;
 
+    @Temporal(TemporalType.DATE)
     @Column(name = "fecha_programacion")
     private Date fecha;
 

@@ -161,7 +161,7 @@ CREATE TABLE programar_servicio (
                                     id_programacion INT PRIMARY KEY AUTO_INCREMENT,
                                     id_detalle_servicio INT,
                                     id_trabajador INT,
-                                    fecha_programacion DATE DEFAULT (CURRENT_DATE),
+                                    fecha_programacion DATE,
                                     estado_servicio VARCHAR(50),
                                     observaciones TEXT,
                                     FOREIGN KEY (id_detalle_servicio) REFERENCES detalle_servicio(id_detalle_servicio),

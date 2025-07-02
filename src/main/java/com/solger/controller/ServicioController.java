@@ -353,6 +353,12 @@ public class ServicioController {
         return "view/servicio_historial"; // Nombre de la vista para mostrar el historial
     }
 
+    @GetMapping("/filtrar-en-progreso")
+    public String historialServiciosEnProgreso(Model model) {
+        model.addAttribute("ordenes", detalleServicioService.obtenerDetalleServiciosEnProgreso());
+        return "view/servicio_historial"; // Nombre de la vista para mostrar el historial
+    }
+
     // ========================= EDICIÓN DE SERVICIOS =========================
 
     /**

@@ -19,6 +19,10 @@ public interface DetalleServicioRepository extends JpaRepository<DetalleServicio
     @Query("SELECT s FROM DetalleServicioEntity s WHERE s.estadoServicio = 'Pendiente'")
     List<DetalleServicioEntity> obtenerDetalleServiciosPendientes();
 
+    // Obtiene todos los detalles de servicio cuyo estado es 'Pendiente'
+    @Query("SELECT s FROM DetalleServicioEntity s WHERE s.estadoServicio = 'En Progreso'")
+    List<DetalleServicioEntity> obtenerDetalleServiciosEnProgreso();
+
     // Actualiza el estado de un detalle de servicio según su ID
     @Modifying
     @Query("UPDATE DetalleServicioEntity d SET d.estadoServicio = :estado WHERE d.idDetalleServicio = :id")

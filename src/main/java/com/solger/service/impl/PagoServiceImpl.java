@@ -28,7 +28,7 @@ public class PagoServiceImpl implements PagoService {
 
     @Override
     public void eliminarPago(Integer id) {
-
+        repository.deleteById(id);
     }
 
     @Override

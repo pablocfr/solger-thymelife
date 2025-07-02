@@ -65,6 +65,11 @@ public class DetalleServicioImpl implements DetalleServicioService {
         return repository.obtenerDetalleServiciosPendientes();
     }
 
+    @Override
+    public List<DetalleServicioEntity> obtenerDetalleServiciosEnProgreso() {
+        return repository.obtenerDetalleServiciosEnProgreso();
+    }
+
     @Transactional
     @Override
     public void actualizarEstado(Integer id, String estado) {
