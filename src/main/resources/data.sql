@@ -147,7 +147,7 @@ CREATE TABLE usuario (
 
 -- Data for usuario
 INSERT INTO usuario (nombre, rol, correo, username, activo) VALUES
-                                                      ('Luis Torres', 'Técnico', 'luis.torres@solger.com','solger_luis' , TRUE),
+                                                      ('Luis Torres', 'Técnico', 'luis.torres@solger.com','admin' , TRUE),
                                                       ('Ana Ramirez', 'Desarrollador', 'ana.ramirez@solger.com','solger_ana' , TRUE),
                                                       ('Pedro Gomez', 'Diseñador', 'pedro.gomez@solger.com','solger_pedro' , TRUE),
                                                       ('Sofia Vargas', 'Contador', 'sofia.vargas@solger.com','solger_sofia' , TRUE),
