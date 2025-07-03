@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.6.final using JasperReports Library version 6.20.6-5c96b6aa8a39ac1dc6b6bea4b81168e16dd39231  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Clientes" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="bb349f18-fe1f-4885-8698-08c6d58db1cd">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="NO_DATA_ADAPTER"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="idCliente" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="idCliente"/>
+		<property name="com.jaspersoft.studio.field.label" value="idCliente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="nombreApellido" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombreApellido"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombreApellido"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="razonSocial" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="razonSocial"/>
+		<property name="com.jaspersoft.studio.field.label" value="razonSocial"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="ruc" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ruc"/>
+		<property name="com.jaspersoft.studio.field.label" value="ruc"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="direccion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="direccion"/>
+		<property name="com.jaspersoft.studio.field.label" value="direccion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="telefono" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="telefono"/>
+		<property name="com.jaspersoft.studio.field.label" value="telefono"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="correo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="correo"/>
+		<property name="com.jaspersoft.studio.field.label" value="correo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="giroNegocio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="giroNegocio"/>
+		<property name="com.jaspersoft.studio.field.label" value="giroNegocio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cliente"/>
+	</field>
+	<field name="nombreDistrito" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombreDistrito"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombreDistrito"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="distrito"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="170" y="24" width="230" height="30" uuid="fc07ddae-b471-42c0-b385-bc40358161db"/>
+				<textElement>
+					<font size="20" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LISTADO DE CLIENTES ]]></text>
+			</staticText>
+			<image>
+				<reportElement x="0" y="11" width="100" height="57" uuid="ef05cccc-c023-4aa1-98ff-72700b47b236"/>
+				<imageExpression><![CDATA["C:/Users/User/OneDrive/TRABAJO/1. SOLGER/DISEÑO DIGITAL/ARCHIVOS PSD Y AI/PUBLICIDAD PNG/SOLGER_LOGO.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="27" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="60" height="15" uuid="ab748c9d-1352-4fd3-bef2-0ed907429154">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="799ae1ae-b668-4875-96b8-225c668c6554"/>
+				</reportElement>
+				<text><![CDATA[N° ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="60" y="0" width="80" height="14" uuid="4de77f09-3275-414c-8258-c509829cc102"/>
+				<text><![CDATA[Razón Social]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="140" y="1" width="70" height="18" uuid="3a9ef2c1-f3ef-4a81-b3df-96a2fdfa476d"/>
+				<text><![CDATA[RUC]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="210" y="0" width="110" height="19" uuid="4a03d8e8-6f46-4799-87e2-635056feddd4"/>
+				<text><![CDATA[Dirección]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="0" width="90" height="18" uuid="78bc11c1-b085-4809-9cfb-8753c4af3b8e"/>
+				<text><![CDATA[Distrito]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="410" y="0" width="70" height="18" uuid="cf0b57c8-c533-4e15-b1a6-b0c189ead56a"/>
+				<text><![CDATA[Telefono]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="480" y="1" width="80" height="26" uuid="97087684-be91-4b79-ad7b-5e1293dbfa7a"/>
+				<text><![CDATA[Giro]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="141" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="1" width="60" height="30" uuid="798f7831-8348-4cc3-b1c5-8436f00b36ab">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="799ae1ae-b668-4875-96b8-225c668c6554"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{idCliente}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="60" y="1" width="80" height="30" uuid="3ed0e8c8-3ca4-4a9d-b43c-6b1a4954a169"/>
+				<textFieldExpression><![CDATA[$F{razonSocial}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="140" y="1" width="70" height="30" uuid="399dc594-d70f-4f81-ab09-501b11325565"/>
+				<textFieldExpression><![CDATA[$F{ruc}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="210" y="1" width="110" height="30" uuid="e46fcedd-deb6-4bb7-852b-d216db0bac9e"/>
+				<textFieldExpression><![CDATA[$F{direccion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="320" y="1" width="90" height="30" uuid="508e60fd-4c23-4559-a65d-a1fd4a3c5149"/>
+				<textFieldExpression><![CDATA[$F{nombreDistrito}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="410" y="1" width="70" height="30" uuid="5b9bff56-5edd-4880-8f20-18fd73ee09b2"/>
+				<textFieldExpression><![CDATA[$F{telefono}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="480" y="1" width="80" height="30" uuid="72703bf0-9483-48e6-84af-56ebb5ab0f00"/>
+				<textFieldExpression><![CDATA[$F{giroNegocio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

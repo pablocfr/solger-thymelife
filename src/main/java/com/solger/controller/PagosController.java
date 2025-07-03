@@ -6,6 +6,7 @@ import com.solger.entity.ProgramarServicioEntity;
 import com.solger.service.DetalleServicioService;
 import com.solger.service.PagoService;
 import com.solger.service.ProgramarServicioService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -25,7 +26,11 @@ public class PagosController {
     private ProgramarServicioService programarServicioService;
 
     @GetMapping("/inicio")
-    public String paginaPago(Model model) {
+    public String paginaPago(Model model, HttpSession session) {
+
+        if (session.getAttribute("usuario") == null) {
+            return "redirect:/auth/login";
+        }
 
         model.addAttribute("pagos", pagoService.listarPagos());
         return "view/pagos";

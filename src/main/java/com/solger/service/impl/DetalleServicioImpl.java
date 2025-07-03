@@ -1,12 +1,17 @@
 package com.solger.service.impl;
 
 import com.solger.entity.DetalleServicioEntity;
+import com.solger.entity.NotificacionEntity;
 import com.solger.repository.DetalleServicioRepository;
 import com.solger.service.DetalleServicioService;
+import com.solger.service.NotificacionService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Date;
 import java.util.List;
 
@@ -15,6 +20,10 @@ public class DetalleServicioImpl implements DetalleServicioService {
 
     @Autowired
     private DetalleServicioRepository repository;
+
+    @Lazy
+    @Autowired
+    private NotificacionService notificacionService;
 
     @Override
     public void registrarDetalleServicio(DetalleServicioEntity detalle) {
@@ -81,4 +90,23 @@ public class DetalleServicioImpl implements DetalleServicioService {
     public List<DetalleServicioEntity> filtrarEntreFechaVencimiento(Date fechaInicio, Date fechaFin) {
         return repository.findByFechaVencimientoBetween(fechaInicio, fechaFin);
     }
+
+    @Override
+    @Transactional
+    public void actualizarServicioVencidos() {
+        List<DetalleServicioEntity> lista = listarDetallesServicio();
+        LocalDate hoy = LocalDate.now();
+
+        for (DetalleServicioEntity detalle : lista) {
+            Date fecha = detalle.getFechaVencimiento();
+            if (fecha != null) {
+                LocalDate fechaVenc = ((java.sql.Date) fecha).toLocalDate(); // <- CORREGIDO
+                if (!fechaVenc.isAfter(hoy) && !"Vencido".equals(detalle.getEstadoServicio())) {
+                    detalle.setEstadoServicio("Vencido");
+                    repository.save(detalle);
+                }
+            }
+        }
+    }
+
 }

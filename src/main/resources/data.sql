@@ -140,21 +140,23 @@ CREATE TABLE usuario (
                          nombre VARCHAR(150),
                          rol VARCHAR(50),
                          correo VARCHAR(100),
+                         username VARCHAR(50) DEFAULT 'admin',
+                         password VARCHAR(50) DEFAULT '1234',
                          activo BOOLEAN
 );
 
 -- Data for usuario
-INSERT INTO usuario (nombre, rol, correo, activo) VALUES
-                                                      ('Luis Torres', 'Técnico', 'luis.torres@solger.com', TRUE),
-                                                      ('Ana Ramirez', 'Desarrollador', 'ana.ramirez@solger.com', TRUE),
-                                                      ('Pedro Gomez', 'Diseñador', 'pedro.gomez@solger.com', TRUE),
-                                                      ('Sofia Vargas', 'Contador', 'sofia.vargas@solger.com', TRUE),
-                                                      ('Javier Soto', 'Consultor', 'javier.soto@solger.com', TRUE),
-                                                      ('Elena Diaz', 'Gerente', 'elena.diaz@solger.com', TRUE),
-                                                      ('Ricardo Castro', 'Marketing', 'ricardo.castro@solger.com', TRUE),
-                                                      ('Mariana Nuñez', 'Analista BD', 'mariana.nunez@solger.com', TRUE),
-                                                      ('Fernando Landa', 'Soporte Eventos', 'fernando.landa@solger.com', TRUE),
-                                                      ('Gabriela Salas', 'Seguridad TI', 'gabriela.salas@solger.com', TRUE);
+INSERT INTO usuario (nombre, rol, correo, username, activo) VALUES
+                                                      ('Luis Torres', 'Técnico', 'luis.torres@solger.com','solger_luis' , TRUE),
+                                                      ('Ana Ramirez', 'Desarrollador', 'ana.ramirez@solger.com','solger_ana' , TRUE),
+                                                      ('Pedro Gomez', 'Diseñador', 'pedro.gomez@solger.com','solger_pedro' , TRUE),
+                                                      ('Sofia Vargas', 'Contador', 'sofia.vargas@solger.com','solger_sofia' , TRUE),
+                                                      ('Javier Soto', 'Consultor', 'javier.soto@solger.com','solger_javier' , TRUE),
+                                                      ('Elena Diaz', 'Gerente', 'elena.diaz@solger.com','solger_elena' , TRUE),
+                                                      ('Ricardo Castro', 'Marketing', 'ricardo.castro@solger.com','solger_ricardo' , TRUE),
+                                                      ('Mariana Nuñez', 'Analista BD', 'mariana.nunez@solger.com','solger_mariana' , TRUE),
+                                                      ('Fernando Landa', 'Soporte Eventos', 'fernando.landa@solger.com','solger_fernando' , TRUE),
+                                                      ('Gabriela Salas', 'Seguridad TI', 'gabriela.salas@solger.com','solger_gabriela' , TRUE);
 
 -- 7. programar_servicio (programación de un detalle con trabajador asignado)
 CREATE TABLE programar_servicio (
@@ -192,17 +194,6 @@ CREATE TABLE notificacion (
                               FOREIGN KEY (id_detalle_servicio) REFERENCES detalle_servicio(id_detalle_servicio)
 );
 
-INSERT INTO notificacion (id_detalle_servicio, tipo_notificacion, fecha_notificacion, estado_notificacion, mensaje) VALUES
-                                                                                                                        (1, 'Recordatorio', '2025-06-02', 'Enviado', 'Recordatorio de mantenimiento de red para Soluciones Integrales SAC.'),
-                                                                                                                        (2, 'Actualización', '2025-06-07', 'Enviado', 'Avance del 30% en el desarrollo web para Tecno Global EIRL.'),
-                                                                                                                        (3, 'Alerta', '2025-06-12', 'Pendiente', 'Servicio de soporte pendiente de coordinación con Maria Lopez Fernandez.'),
-                                                                                                                        (4, 'Completado', '2025-06-16', 'Enviado', 'Servicio de consultoría SEO completado para Innovatech SAC.'),
-                                                                                                                        (5, 'Recordatorio', '2025-06-17', 'Enviado', 'Recordatorio de entrega de documentos para auditoría de Carlos Sanchez Ruiz.'),
-                                                                                                                        (6, 'Actualización', '2025-06-20', 'Enviado', 'Preparación para instalación de software en Global Services SAC.'),
-                                                                                                                        (7, 'Completado', '2025-06-22', 'Enviado', 'Capacitación en TI finalizada para Ana Gomez Castro.'),
-                                                                                                                        (8, 'Recordatorio', '2025-06-24', 'Enviado', 'Próxima reunión para diseño de DB con Data Solutions S.A.'),
-                                                                                                                        (9, 'Alerta', '2025-06-27', 'Pendiente', 'Servicio de programación de eventos pendiente de confirmación con Pedro Ramirez Soto.'),
-                                                                                                                        (10, 'Actualización', '2025-06-29', 'Enviado', 'Análisis de vulnerabilidades en curso para Cyber Security Peru SAC.');
 
 -- 9. inventario
 CREATE TABLE inventario (

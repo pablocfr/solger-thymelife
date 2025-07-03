@@ -1,13 +1,27 @@
 package com.solger.controller;
 
+import com.solger.DTO.ClientesDTO;
 import com.solger.entity.ClienteEntity;
 import com.solger.entity.DistritoEntity;
 import com.solger.service.ClienteService;
 import com.solger.service.DistritoService;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 @RequestMapping("/cliente")
@@ -25,7 +39,12 @@ public class ClientesController {
      * También añade un objeto cliente vacío y la lista de distritos al modelo para el formulario.
      */
     @GetMapping("/inicio")
-    public String listarClientes(@RequestParam(required = false) Integer distrito, Model model) {
+    public String listarClientes(@RequestParam(required = false) Integer distrito, Model model, HttpSession session) {
+
+        if (session.getAttribute("usuario") == null) {
+            return "redirect:/auth/login";
+        }
+
         if (distrito != null) {
             // Filtra los clientes por distrito si se recibe el parámetro.
             model.addAttribute("clientes", clienteService.obtenerClientePorDistrito(distrito));
@@ -75,4 +94,56 @@ public class ClientesController {
         clienteService.eliminarCliente(id);
         return "redirect:/cliente/inicio";
     }
+
+    @GetMapping("/pdf")
+    public void generarPDFClientes(HttpServletResponse response) {
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+
+        try {
+            // Obtener la lista de clientes
+            List<ClienteEntity> clientes = clienteService.listarClientes();
+
+            // Convertir a DTO si es necesario
+            List<ClientesDTO> clienteDTOs = clientes.stream()
+                    .map(c -> new ClientesDTO(
+                            c.getIdCliente(),
+                            c.getDistrito().getNombre(),
+                            c.getNombreApellido(),
+                            c.getRazonSocial(),
+                            c.getRuc(),
+                            c.getDireccion(),
+                            c.getCorreo(),
+                            c.getTelefono(),
+                            c.getGiroNegocio()
+                    )).collect(Collectors.toList());
+
+            // Preparar Jasper
+            InputStream jrxmlStream = getClass().getResourceAsStream("/templates/Clientes.jrxml");
+            JasperReport jasperReport = JasperCompileManager.compileReport(jrxmlStream);
+            JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(clienteDTOs);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, new HashMap<>(), dataSource);
+
+            // Exportar PDF a memoria
+            JasperExportManager.exportReportToPdfStream(jasperPrint, baos);
+
+            // Enviar a respuesta
+            if (!response.isCommitted()) {
+                response.setContentType("application/pdf");
+                response.setHeader("Content-Disposition", "inline; filename=clientes.pdf");
+                response.setContentLength(baos.size());
+
+                ServletOutputStream out = response.getOutputStream();
+                baos.writeTo(out);
+                out.flush();
+                out.close();
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            if (!response.isCommitted()) {
+                throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Error al generar el PDF: " + e.getMessage());
+            }
+        }
+    }
+
 }

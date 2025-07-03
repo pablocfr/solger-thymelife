@@ -1,20 +1,30 @@
 package com.solger.controller;
 
+import com.solger.DTO.OrdenServicioDetalleDTO;
 import com.solger.entity.*;
 import com.solger.service.*;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.support.SessionStatus;
+import org.springframework.web.server.ResponseStatusException;
 
-import java.time.LocalDate;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Controlador para gestionar el flujo de registro y administración de servicios.
@@ -45,6 +55,9 @@ public class ServicioController {
     @Autowired
     private PagoService pagoService;
 
+    @Autowired
+    private NotificacionService notificacionService;
+
     /**
      * Inicializa el objeto OrdenServicioEntity en la sesión.
      * Este método se ejecuta antes de cualquier petición que use @SessionAttributes("ordenWizard").
@@ -68,7 +81,12 @@ public class ServicioController {
      * @return Nombre de la vista.
      */
     @GetMapping("/cliente")
-    public String paso1Cliente(Model model) {
+    public String paso1Cliente(Model model, HttpSession session) {
+
+        if (session.getAttribute("usuario") == null) {
+            return "redirect:/auth/login";
+        }
+
         // Añade la lista de clientes al modelo para mostrar en la vista.
         model.addAttribute("clientes", clienteService.listarClientes());
         return "view/registro/1registrar_cliente";
@@ -301,24 +319,11 @@ public class ServicioController {
     @GetMapping("/historial")
     @Transactional
     public String historialServicios(Model model) {
-        // Obtiene la lista de todos los detalles de servicio.
+        // Actualiza el estado de los servicios vencidos.
+        detalleServicioService.actualizarServicioVencidos();
+        // Solo se encarga de mostrar la data actualizada
         List<DetalleServicioEntity> lista = detalleServicioService.listarDetallesServicio();
-        LocalDate hoy = LocalDate.now();
-
-        // Verifica si algún servicio ha vencido y actualiza su estado.
-        for (DetalleServicioEntity detalle : lista) {
-            java.sql.Date fechaSQL = (java.sql.Date) detalle.getFechaVencimiento();
-
-            if (fechaSQL != null) {
-                LocalDate fechaVenc = fechaSQL.toLocalDate();
-
-                if (!fechaVenc.isAfter(hoy) && !"Vencido".equals(detalle.getEstadoServicio())) {
-                    detalleServicioService.actualizarEstado(detalle.getIdDetalleServicio(), "Vencido");
-                    detalle.setEstadoServicio("Vencido");
-                }
-            }
-        }
-
+        notificacionService.generarNotificacion(detalleServicioService.obtenerDetalleServiciosVencidos());
         model.addAttribute("ordenes", lista);
         return "view/servicio_historial";
     }
@@ -404,5 +409,78 @@ public class ServicioController {
     }
 
     // ...fin del controlador...
+
+    @GetMapping("/orden/pdf/{id}")
+    public void generarPDF(@PathVariable("id") Integer id, HttpServletResponse response) {
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+
+        try {
+            OrdenServicioEntity orden = ordenServicioService.obtenerServicioPorId(id);
+
+            InputStream jrxmlStream = getClass().getResourceAsStream("/templates/OrdenServicio.jrxml");
+            JasperReport jasperReport = JasperCompileManager.compileReport(jrxmlStream);
+
+            List<OrdenServicioDetalleDTO> detallesDto = orden.getDetalles().stream()
+                    .map(det -> new OrdenServicioDetalleDTO(
+                            orden.getCliente().getNombreApellido(),
+                            orden.getCliente().getRazonSocial(),
+                            orden.getCliente().getDireccion(),
+                            orden.getCliente().getCorreo(),
+                            orden.getCliente().getTelefono(),
+
+                            orden.getDireccionServicio(),
+                            orden.getAdelanto(),
+                            orden.getInformacionAdicional(),
+
+                            det.getIdDetalleServicio(),
+                            orden.getIdOrdenServicio(),
+                            det.getTipoServicio().getNombre(),
+                            det.getEstadoServicio(),
+                            det.getPago(),
+                            det.getDescripcion(),
+                            det.getFechaRealizacion(),
+                            det.getFechaInicioDocumento(),
+                            det.getFechaVencimiento(),
+
+                            orden.getTotalCobrado(),
+                            orden.getCliente().getIdCliente(),
+                            orden.getFechaContratacion(),
+
+                            det.getTipoServicio().getIdTipoServicio(),
+                            orden.getCliente().getDistrito().getId(),
+                            orden.getCliente().getRuc(),
+                            orden.getCliente().getGiroNegocio()
+                    )).collect(Collectors.toList());
+
+            JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(detallesDto);
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, new HashMap<>(), dataSource);
+
+            // Exportar a memoria
+            JasperExportManager.exportReportToPdfStream(jasperPrint, baos);
+
+            // Escribir el PDF al response
+            if (!response.isCommitted()) {
+                response.setContentType("application/pdf");
+                response.setHeader("Content-Disposition", "inline; filename=orden_" + id + ".pdf");
+                response.setContentLength(baos.size());
+
+                ServletOutputStream out = response.getOutputStream();
+                baos.writeTo(out);
+                out.flush();
+                out.close();
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            if (!response.isCommitted()) {
+                throw new ResponseStatusException(
+                        HttpStatus.INTERNAL_SERVER_ERROR,
+                        "Error al generar el PDF: " + e.getMessage()
+                );
+            }
+        }
+    }
+
 
 }

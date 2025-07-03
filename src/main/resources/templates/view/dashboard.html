@@ -115,21 +115,13 @@
                         </div>
                         <div class="card-body">
                             <!-- Contenido fijo para mostrar alertas de prueba -->
-                            <div class="alert alert-warning d-flex align-items-center mb-3" role="alert">
+                            <div th:each="notificacion : ${notificaciones}" class="alert alert-warning d-flex align-items-center mb-3" role="alert">
                                 <i class="fas fa-bell me-2"></i>
                                 <div>
-                                    <strong>Contrato vencido</strong><br>
-                                    <small>El contrato de la sede Lima ha vencido.</small>
+                                    <strong th:text="${notificacion.tipo}">Servicio vencido</strong><br>
+                                    <small th:text="${notificacion.mensaje}">El contrato de la sede Lima ha vencido.</small>
                                 </div>
-                            </div>
-
-                            <div class="alert alert-warning d-flex align-items-center mb-3" role="alert">
-                                <i class="fas fa-bell me-2"></i>
-                                <div>
-                                    <strong>Pago atrasado</strong><br>
-                                    <small>El cliente Juan Pérez tiene un pago pendiente.</small>
-                                </div>
-                            </div>
+                             </div>
                         </div>
                     </div>
                 </div>

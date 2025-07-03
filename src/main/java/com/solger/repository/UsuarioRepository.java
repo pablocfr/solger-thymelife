@@ -9,4 +9,6 @@ public interface UsuarioRepository extends JpaRepository<UsuarioEntity, Integer>
 
     List<UsuarioEntity> findByRol(String rol);
 
+    UsuarioEntity findByUsernameAndPassword(String username, String password);
+
 }

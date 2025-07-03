@@ -14,9 +14,16 @@ public class UsuarioServiceImpl implements UsuarioService {
     private UsuarioRepository usuarioRepository;
 
     @Override
-    public void registrarUsuario(String username, String password, String role) {
-
+    public void registrarUsuario(String nombre, String username, String password, String role, String correo) {
+        UsuarioEntity usuario = new UsuarioEntity();
+        usuario.setNombre(nombre);
+        usuario.setUsername(username);
+        usuario.setPassword(password);
+        usuario.setRol(role);
+        usuario.setCorreo(correo);
+        usuarioRepository.save(usuario);
     }
+
 
     @Override
     public boolean validarUsuario(String username, String password) {
@@ -34,11 +41,6 @@ public class UsuarioServiceImpl implements UsuarioService {
     }
 
     @Override
-    public void eliminarUsuario(String username) {
-
-    }
-
-    @Override
     public String obtenerRolUsuario(String username) {
         return "";
     }
@@ -49,7 +51,28 @@ public class UsuarioServiceImpl implements UsuarioService {
     }
 
     @Override
-    public List<UsuarioEntity> listarUsuarios() {
+    public void eliminarUsuario(Integer id) {
+        usuarioRepository.deleteById(id);
+    }
+
+    @Override
+    public List<UsuarioEntity> listarUsuariosPorRol() {
         return usuarioRepository.findByRol("Técnico");
+    }
+
+    @Override
+    public List<UsuarioEntity> listarUsuarios() {
+        return usuarioRepository.findAll();
+    }
+
+    @Override
+    public void obtenerUsuarioPorId(Integer id) {
+        usuarioRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado con ID: " + id));
+    }
+
+    @Override
+    public UsuarioEntity login(String username, String password) {
+        return usuarioRepository.findByUsernameAndPassword(username, password);
     }
 }

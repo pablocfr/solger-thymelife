@@ -116,7 +116,7 @@
         <hr class="sidebar-divider"/>
 
         <!-- INICIO: Gestión -->
-        <div class="sidebar-heading text text-white">Gestión</div>
+        <!--<div class="sidebar-heading text text-white">Gestión</div>
         <li class="nav-item">
             <a class="nav-link" th:href="@{/reportes/inicio}"><i class="fas fa-boxes"></i><span>Reportes</span></a>
         </li>
@@ -137,13 +137,12 @@
                 </div>
             </div>
         </li>
-        <!-- FIN: Gestión -->
-
-        <hr class="sidebar-divider my-0"/>
+        FIN: Gestión
+        <hr class="sidebar-divider my-0"/> -->
 
         <!-- INICIO: Otros -->
         <li class="nav-item">
-            <a class="nav-link" href="logout.html"><i class="bi bi-box-arrow-right"></i><span>Cerrar Sesión</span></a>
+            <a th:href="@{/auth/logout}" class="nav-link"><i class="bi bi-box-arrow-right"></i><span>Cerrar Sesión</span></a>
         </li>
         <!-- FIN: Otros -->
 
@@ -311,7 +310,10 @@
             <div class="modal-body">Selecciona "Cerrar sesión" si deseas finalizar tu sesión actual.</div>
             <div class="modal-footer">
                 <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancelar</button>
-                <a class="btn btn-primary" href="/login.html">Cerrar sesión</a>
+                <div class="text-end mt-3 me-4">
+                    <a th:href="@{/auth/logout}" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+                    </a>
             </div>
         </div>
     </div>

@@ -30,35 +30,59 @@
 <div layout:fragment="content">
     <div class="container">
         <!-- FORMULARIO SIEMPRE VISIBLE -->
-        <form id="formInventario" class="row g-3 mb-4">
-            <div class="col-md-3">
-                <label for="itemID" class="form-label">ID</label>
-                <input type="number" id="itemID" class="form-control" disabled placeholder="Auto-generado">
-            </div>
-            <div class="col-md-3">
-                <label for="itemNombre" class="form-label">Nombre del Item</label>
-                <input type="text" id="itemNombre" class="form-control" required>
-            </div>
-            <div class="col-md-3">
-                <label for="itemCantidad" class="form-label">Cantidad</label>
-                <input type="number" id="itemCantidad" class="form-control" required>
-            </div>
-            <div class="col-md-3">
-                <label for="itemCategoria" class="form-label">Categoría</label>
-                <input type="text" id="itemCategoria" class="form-control" required>
-            </div>
-            <div class="col-12">
-                <button type="submit" class="btn btn-success">Guardar</button>
-                <button type="reset" class="btn btn-secondary">Limpiar</button>
-                <button type="button" class="btn btn-danger" id="btnEliminar" disabled>Eliminar</button>
-            </div>
-        </form>
+        <div class="container-fluid mb-4">
+            <div class="card shadow-sm border-0 w-100">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="mb-0" th:text="${nuevoProducto.idItem != null} ? 'Editar Producto' : 'Registrar Producto'"></h6>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/inventario/registrar}" th:object="${nuevoProducto}" method="post" class="needs-validation" novalidate>
+                        <input type="hidden" th:field="*{idItem}" />
 
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="form-floating">
+                                    <input type="text" id="itemNombre" class="form-control" placeholder="Nombre del Item" th:field="*{nombre}" required>
+                                    <label for="itemNombre">Nombre del Item</label>
+                                    <div class="invalid-feedback">Ingrese el nombre del producto.</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-floating">
+                                    <input type="number" id="itemCantidad" class="form-control" placeholder="Cantidad" th:field="*{cantidad}" required>
+                                    <label for="itemCantidad">Cantidad</label>
+                                    <div class="invalid-feedback">Ingrese una cantidad válida.</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-floating">
+                                    <input type="text" id="itemCategoria" class="form-control" placeholder="Categoría" th:field="*{categoria}" required>
+                                    <label for="itemCategoria">Categoría</label>
+                                    <div class="invalid-feedback">Ingrese la categoría.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-start mt-3">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-save me-1"></i>
+                                <span th:text="${nuevoProducto.idItem != null} ? 'Actualizar' : 'Registrar'"></span>
+                            </button>
+                            <a th:href="@{/inventario/inicio}" class="btn btn-secondary">
+                                <i class="bi bi-plus-circle"></i> Nuevo
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-    <div>
-        <div class="d-flex justify-content-end mb-4">
+    <div class="container-fluid mb-4">
+        <div class="d-flex justify-content-start mb-4">
             <div class="input-group" style="max-width: 350px; width: 100%;">
-                <input type="text" id="busquedaInventario" class="form-control bg-light border-0 small" placeholder="Buscar en la tabla..." aria-label="Search" aria-describedby="botonBuscar" />
+                <input type="text" id="busquedaInventario" class="form-control small" placeholder="Buscar en la tabla..." aria-label="Search" aria-describedby="botonBuscar" />
                 <div class="input-group-append">
                     <button class="btn" id="botonBuscar" style="background-color: #3665ff; color: white;" type="button">
                         <i class="fas fa-search fa-sm"></i>
@@ -89,25 +113,24 @@
                             <th>Nombre Item</th>
                             <th>Cantidad</th>
                             <th>Categoria</th>
-                            <th>Acciones</th>
+                            <th class="text-center">Acciones</th>
                         </tr>
                         </tfoot>
                         <tbody id="cuerpoTablaProductos" class="text-secondary">
-                        <tr><td>1</td><td>Laptop Dell Inspiron</td><td>8</td><td>Equipos</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>2</td><td>Monitor LG 24"</td><td>15</td><td>Periféricos</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>3</td><td>Mouse inalámbrico Logitech</td><td>40</td><td>Accesorios</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>4</td><td>Teclado Mecánico Redragon</td><td>22</td><td>Accesorios</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>5</td><td>Router TP-Link</td><td>12</td><td>Redes</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>6</td><td>Switch de 8 puertos</td><td>10</td><td>Redes</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>7</td><td>UPS APC 650VA</td><td>5</td><td>Respaldo de energía</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>8</td><td>Cable HDMI 2m</td><td>30</td><td>Conectividad</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>9</td><td>Disco Duro Externo 1TB</td><td>9</td><td>Almacenamiento</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>10</td><td>Silla Ergonómica</td><td>18</td><td>Mobiliario</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>11</td><td>Notebook HP 14"</td><td>7</td><td>Equipos</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>12</td><td>Proyector Epson</td><td>3</td><td>Presentación</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>13</td><td>Hub USB 4 puertos</td><td>20</td><td>Accesorios</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>14</td><td>Cartucho de Tinta HP 662</td><td>50</td><td>Consumibles</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
-                        <tr><td>15</td><td>Camara Logitech C920</td><td>6</td><td>Videoconferencia</td><td><button class="btn btn-primary btn-sm">Editar</button></td></tr>
+                        <tr th:each="lista : ${productos}">
+                            <td th:text="${lista.idItem}"></td>
+                            <td th:text="${lista.nombre}"></td>
+                            <td th:text="${lista.cantidad}"></td>
+                            <td th:text="${lista.categoria}"></td>
+                            <td class="text-center">
+                                <a th:href="@{/inventario/editar/{id}(id=${lista.idItem})}" class="btn btn-outline-warning btn-sm me-1" title="Editar">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a th:href="@{/inventario/eliminar/{id}(id=${lista.idItem})}" class="btn btn-outline-danger btn-sm" onclick="return confirm('¿Está seguro de eliminar este producto?');" title="Eliminar">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
                 </div>

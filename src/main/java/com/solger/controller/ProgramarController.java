@@ -3,6 +3,7 @@ package com.solger.controller;
 import com.solger.entity.ProgramarServicioEntity;
 import com.solger.service.ProgramarServicioService;
 import com.solger.service.UsuarioService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
@@ -33,8 +34,11 @@ public class ProgramarController {
      * @return Nombre de la vista de servicios programados.
      */
     @GetMapping("/inicio")
-    public String inicioServicioProgramados(Model model)
+    public String inicioServicioProgramados(Model model, HttpSession session)
     {
+        if (session.getAttribute("usuario") == null) {
+            return "redirect:/auth/login";
+        }
         // Agrega la lista de servicios programados al modelo.
         model.addAttribute("serviciosProgramados", serviceProgramar.listarProgramacionServicios());
         return "/view/programacion/servicio_programar";
@@ -52,7 +56,7 @@ public class ProgramarController {
     public String editarProgramacionGet(@PathVariable ("id") Integer id, Model model){
         // Obtiene la programación por ID y la agrega al modelo.
         ProgramarServicioEntity programado = serviceProgramar.obtenerServicioPorId(id);
-        model.addAttribute("usuario", usuarioService.listarUsuarios());
+        model.addAttribute("usuario", usuarioService.listarUsuariosPorRol());
         model.addAttribute("servicio", programado);
         return "/view/programacion/editar_programacion";
     }

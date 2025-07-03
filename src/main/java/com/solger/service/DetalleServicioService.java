@@ -34,4 +34,6 @@ public interface DetalleServicioService {
     void actualizarEstado(Integer id, String estado);
 
     List<DetalleServicioEntity> filtrarEntreFechaVencimiento(Date fechaInicio, Date fechaFin);
+
+    void actualizarServicioVencidos();
 }

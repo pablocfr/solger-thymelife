@@ -16,6 +16,12 @@ public class UsuarioEntity {
     @Column(name = "nombre")
     private String nombre;
 
+    @Column(name = "username")
+    private String username;
+
+    @Column(name = "password")
+    private String password;
+
     @Column(name = "rol")
     private String rol;
 

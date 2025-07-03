@@ -7,7 +7,7 @@ import java.util.List;
 public interface InventarioService {
 
     void registrarItem(InventarioEntity item);
-    void eliminarItem(InventarioEntity item);
+    void eliminarItem(Integer id);
     List<InventarioEntity> listarInventario();
     InventarioEntity obtenerItemPorId(Integer id);
 }
