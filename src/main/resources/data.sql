@@ -68,16 +68,16 @@ CREATE TABLE tipo_servicio (
 );
 
 INSERT INTO tipo_servicio (nombre_servicio) VALUES
-                                                ('Mantenimiento de Redes'),
-                                                ('Desarrollo Web'),
-                                                ('Soporte Técnico'),
-                                                ('Consultoría SEO'),
-                                                ('Auditoría Financiera'),
-                                                ('Instalación de Software'),
-                                                ('Capacitación en TI'),
-                                                ('Diseño de Bases de Datos'),
-                                                ('Implementación ERP'),
-                                                ('Ciberseguridad Preventiva');
+                                                ('Fumigación de Ambientes'),
+                                                ('Recarga de Extintores'),
+                                                ('Elaboración de Expedientes para Defensa Civil'),
+                                                ('Mantenimiento de Pozo a Tierra'),
+                                                ('Instalación de Sistemas de Rociadores Automáticos'),
+                                                ('Instalación de Alarmas Contra Incendios'),
+                                                ('Señalización de Seguridad'),
+                                                ('Venta de Equipos Contra Incendios'),
+                                                ('Inspección Técnica de Seguridad'),
+                                                ('Capacitación en Uso de Extintores');
 
 -- 4. orden_servicio (una orden general contratada por un cliente)
 CREATE TABLE orden_servicio (

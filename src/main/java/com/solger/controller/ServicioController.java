@@ -318,7 +318,11 @@ public class ServicioController {
      */
     @GetMapping("/historial")
     @Transactional
-    public String historialServicios(Model model) {
+    public String historialServicios(Model model, HttpSession session) {
+
+        if (session.getAttribute("usuario") == null) {
+            return "redirect:/auth/login";
+        }
         // Actualiza el estado de los servicios vencidos.
         detalleServicioService.actualizarServicioVencidos();
         // Solo se encarga de mostrar la data actualizada
