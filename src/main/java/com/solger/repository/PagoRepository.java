@@ -26,5 +26,5 @@ public interface PagoRepository extends JpaRepository<PagoEntity, Integer> {
             "WHERE FUNCTION('MONTH', p.fechaPago) = :mes " +
             "AND FUNCTION('YEAR', p.fechaPago) = :anio")
     List<PagoEntity> obtenerPagosPorMesYAnio(@Param("mes") int mes, @Param("anio") int anio);
-
+    //Prueba
 }
